@@ -1,0 +1,150 @@
+<div class="w-full min-h-full pb-24 p-5">
+  <div class="mx-auto max-w-7xl">
+    <form [formGroup]="valuesForm" (ngSubmit)="onSubmit()">
+      <!-- Add More and Submit buttons positioned at the top right -->
+      <div class="flex justify-end mb-4">
+        <button type="button" *ngIf="!isSubmissions"
+          class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          style="margin-right: 10px;" (click)="addMore()" 
+          >Add More</button>
+        <button  *ngIf="!isSubmissions" type="submit"
+          class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Submit</button>
+      </div>
+
+      <!-- Horizontal scrolling container for forms -->
+      <div class="overflow-x-auto">
+        <div formArrayName="loanFormArray" class="flex flex-no-wrap gap-x-4">
+          <div *ngFor="let formGroup of loanForms.controls; let i = index" [formGroupName]="i"
+            class="min-w-[33.33%] max-w-[33.33%] p-2 bg-gray-100 rounded-md">
+            <!-- <div class="p-2" *ngIf=" !isSubmissions">
+              <label>Applicant Type :</label>
+              <input id="applicantType" name="applicantType" type="text" formControlName="applicantType"
+                autocomplete="applicantType"
+                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" />
+            </div>
+            <div class="p-2" *ngIf=" isSubmissions">
+              <label>Applicant Type :</label><br />
+              <div class="text-lg font-bold">{{formGroup.get('applicantType')?.value}}</div>
+              
+            </div> -->
+            <div class="p-2" *ngIf="!isSubmissions">
+              <label for="applicantType">Applicant Type:</label>
+              <select id="applicantType" formControlName="applicantType" name="applicantType" type="text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                <option value="" disabled>Select an option</option>
+                <option value="Applicant">Applicant</option>
+                <option value="Co-Borrower">Co-Borrower</option>
+                <option value="Guarantor">Guarantor</option>
+              </select>
+            </div>
+            <div formArrayName="questions">
+              <div *ngFor="let questionCtrl of getQuestions(formGroup).controls; let j = index" [formGroupName]="j">
+                <div class="grid grid-cols-3 gap-y-4 gap-x-2" id="question{{ j }}">
+                  <div class="col-span-3 grid grid-cols-1 gap-y-4">
+                    <article class="object-center w-full mx-auto items-start justify-between rounded-md">
+                      <div class="group relative w-full">
+                        <div class="text-base font-semibold capitalize leading-6">
+                          <div class="p-2 font-light">
+                            {{ j + 1 }}. {{ questionCtrl.get('question')?.value }}
+                          </div>
+                          <ng-container *ngIf="questionCtrl.get('type')?.value === 'single-line'">
+                            <div class="p-2" *ngIf="!isSubmissions">
+                              <input [ngClass]="{ 'opacity-50 cursor-not-allowed': isSubmissions }" id="comment" name="comment" type="text"
+                                formControlName="selectedValue" autocomplete="formName"
+                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" />
+                            </div>
+                            <div class="p-2" *ngIf="isSubmissions">
+                              {{questionCtrl.get('selectedValue')?.value}}
+                            </div>
+                          </ng-container>
+                          
+                          <ng-container *ngIf="questionCtrl.get('type')?.value === 'multi-line'">
+                            <div class="p-2" *ngIf="!isSubmissions">
+                              <textarea rows="4" formControlName="selectedValue" name="comment" id="comment"
+                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"></textarea>
+                            </div>
+                            <div class="p-2" *ngIf="isSubmissions">
+                              {{questionCtrl.get('selectedValue')?.value}}
+                            </div>
+                          </ng-container>
+
+
+                          
+
+
+                          
+                          <!-- <ng-container *ngIf="questionCtrl.get('type')?.value === 'options'">
+                            <div class="p-2">
+                              <div class="mdc-list-group">
+                                <div *ngFor="let option of questionCtrl.get('options')?.value; let oi = index">
+                                  
+                                  <div class="mdc-list-group p-1 px-4" *ngIf="!isSubmissions">
+                                    <input class="mr-2" type="radio" [id]="'option_' + option.id"
+                                      formControlName="selectedValue" [value]="option.id"
+                                      [checked]="option.id === questionCtrl.get('selectedValue')?.value" />
+                                    <label [for]="'option_' + option.id" class="text-sm">{{ option.text }}</label>
+                                  </div>
+                          
+                                  <div class="mdc-list-group p-1 px-4" *ngIf="isSubmissions">
+                                    <div *ngIf=" option.selected">
+                                      {{ option.text }}
+                                    </div>
+                                  </div>
+                                  
+                                </div>
+                              </div>
+                            </div>
+                          </ng-container> -->
+                          <ng-container *ngIf="questionCtrl.get('type')?.value === 'options'">
+                            <div class="p-2">
+                              <div class="mdc-list-group">
+                          
+                                <!-- Display dropdown for input when not in submissions mode -->
+                                <div class="mdc-list-group" *ngIf="!isSubmissions" style="height: 100%;">
+                                  <select formControlName="selectedValue" class="form-select full-height block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                    <option *ngFor="let option of questionCtrl.get('options')?.value" [value]="option.id">
+                                      {{ option.text }}
+                                    </option>
+                                  </select>
+                                </div>
+                          
+                                <!-- Display selected options when in submissions mode -->
+                                <div class="mdc-list-group p-1 px-4" *ngIf="isSubmissions" style="height: 100%;">
+                                  <div *ngIf="questionCtrl.get('selectedValue')?.value" class="full-height">
+                                    {{ getSelectedOptionText(questionCtrl.get('selectedValue')?.value) }}
+                                  </div>
+                                </div>
+                          
+                              </div>
+                            </div>
+                          </ng-container>
+                          
+                          
+
+
+                          
+                          
+                          <ng-container *ngIf="questionCtrl.get('type')?.value == 'upload'">
+                            <div class="p-2">
+                              <input *ngIf="!isSubmissions" #uploaderFile target="_blank" type="file" (change)="uploadFile(uploaderFile.files, i, j)" />
+                              <ng-container *ngIf="isSubmissions">
+                                <a *ngIf="questionCtrl.get('selectedValue')?.value" [href]="questionCtrl.get('selectedValue')?.value" target="_blank"
+                                  class="block mt-2 text-indigo-600 hover:underline">View Uploaded File</a>
+                                <div *ngIf="!questionCtrl.get('selectedValue')?.value" class="block mt-2 text-red-600">No file uploaded</div>
+                              </ng-container>
+                            </div>
+                          </ng-container>
+                          
+                          
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

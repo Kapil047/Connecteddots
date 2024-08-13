@@ -1,0 +1,119 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+<div class="px-4 sm:px-6 lg:px-0">
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <h2 class="text-3xl font-bold tracking-tight text- gray-900 sm:text-4xl">
+        Pages in roles
+      </h2>
+      <p class="mt-2 text-lg leading-8 text-gray-600">
+        A list of all the roles and pages mapping.
+      </p>
+    </div>
+  </div>
+  <div class="mt-8 grid grid-cols-2">
+    <div class="my-2 mx-4 sm:mx-6 lg:mx-0">
+      <div class="inline-block min-w-full align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full border-separate" style="border-spacing: 0">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Role
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of roles">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  <a
+                    (click)="chooseRole(item)"
+                    [ngClass]="
+                      item.id == selectedRoleId ? 'text-indigo-400' : ''
+                    "
+                    class="hover:text-indigo-400 active:text-indigo-400"
+                  >
+                    <div>
+                      {{ item.name }}
+                      <div class="float-right">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="w-6 h-6"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12.75 15l3-3m0 0l-3-3m3 3h-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- More people... -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="my-2 mx-4 sm:mx-6 border border-gray-300 p-4 lg:pt-10">
+      <div class="flex items-end">
+        <div class="flex h-5 items-start">
+          <input
+            id="selectall"
+            name="selectall"
+            type="checkbox"
+            (change)="selectAllPages($event)"
+            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          />
+        </div>
+        <div class="ml-3 text-sm">
+          <label for="selectall" class="font-medium text-gray-700">Select All</label>
+        </div>
+      </div>
+      <div class="flex items-end" *ngFor="let item of pages">
+        <div class="flex h-5 items-start">
+          <input
+            [id]="item.id"
+            [name]="item.id"
+            [(ngModel)]="item.checked"
+            type="checkbox"
+            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          />
+        </div>
+        <div class="ml-3 text-sm">
+          <label [for]="item.id" class="font-medium text-gray-700">{{
+            item.name
+          }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pt-5">
+    <div class="flex justify-end">
+      <button
+        (click)="save()"
+        [disabled]="loading"
+        [class.disabled:opacity-75]="loading"
+        class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</div>

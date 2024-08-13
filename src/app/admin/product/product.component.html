@@ -1,0 +1,627 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="bg-white py-0 px-4 sm:px-0">
+  <div class="sm:flex sm:items-center" *ngIf="!showForm">
+    <div class="sm:flex-auto">
+      <h1 class="text-xl font-semibold text-gray-900">Products</h1>
+      <p class="mt-2 text-sm text-gray-700">A list of all the products.</p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="showForm = true; valuesForm.reset()"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add product
+      </button>
+    </div>
+  </div>
+  <!-- <div class="mt-8 flex flex-col" *ngIf="!showForm">
+    <div class="my-2 mx-4 sm:mx-6 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full border-separate" style="border-spacing: 0">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Image
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Name
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 hidden border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter lg:table-cell"
+                >
+                  Admin Comment
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of products">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200px-3 py-4 text-sm text-gray-500"
+                >
+                  <img [src]="item.picture?.url" class="w-12" />
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{ item.name }}
+                </td>
+
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.adminComment }}
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                  <a
+                    (click)="edit(item.guid)"
+                    class="text-indigo-600 cursor-pointer hover:text-indigo-900"
+                    >Edit<span class="sr-only">, Lindsay Walton</span></a
+                  >
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="mt-8 flex flex-col" *ngIf="!showForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover">
+            <tfoot>
+              <tr>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-last-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-last-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-email"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-active"/></th>
+                
+                <th></th>
+                
+              </tr>
+            </tfoot>
+          </table>          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mt-0 flex flex-col" *ngIf="showForm">
+    <div class="grid gap-4 sm:grid-cols-3 grid-cols-1">
+      <div class="col-span-2">
+        <form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
+          <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+            <div class="space-y-6 sm:space-y-5">
+              <div class="mx-auto lg:mx-0 flex place-content-between">
+                <div>
+                <h3 class="text-lg font-medium leading-6 text-gray-900">
+                  Add Product
+                </h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                  Please enter the required information below.
+                </p>
+              </div>
+              <p class="mt-2 text-sm leading-8 text-gray-400  font-light">
+                <a routerLink="/product/list" [style.color]="services.getTextColor()" class="hover:text-hover-color">Products</a>  / {{ selectedProductId ? "Edit" : "Add" }} product
+              </p>
+    
+            </div>
+    
+              <div class="space-y-6 sm:space-y-5">
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="name"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Name</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <input
+                      (keyup)="changeName($event)"
+                      type="text"
+                      name="name"
+                      formControlName="name"
+                      id="name"
+                      autocomplete="off"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    />
+                  </div>
+                </div>
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5">
+                  <label for="product" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">Product Type</label>
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <select name="productType" id="productType" formControlName="productType" autocomplete="productType"
+                   
+                     class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                      <option *ngFor="let product of productTypes" [value]="product.id">{{ product.description }}</option>
+                  </select>
+                      
+                  </div>
+              </div>
+              <div *ngIf="valuesForm.controls.productType.value == 1" class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5">
+                <label for="formId" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">Form</label>
+                <div class="mt-1 sm:col-span-2 sm:mt-0">
+                  <select name="formId" id="formId" formControlName="formId" autocomplete="formId"
+                   class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    <option *ngFor="let form of forms" [value]="form.guid">{{ form.name }}</option>
+                </select>
+                    
+                </div>
+            </div>
+              <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5">
+                <label for="taxTypes" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">Tax Type</label>
+                <div class="mt-1 sm:col-span-2 sm:mt-0">
+                  <select name="taxTypes" id="taxTypes" formControlName="taxTypes" autocomplete="taxTypes"
+                   class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    <option *ngFor="let tax of taxTypes" [value]="tax.id">{{ tax.name }}</option>
+                </select>
+                    
+                </div>
+            </div>
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="slug"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Search engine friendly page name</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <input
+                      type="text"
+                      name="slug"
+                      id="slug"
+                      formControlName="slug"
+                      autocomplete="off"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    />
+                  </div>
+                </div>
+                <!-- <div 
+                class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+              >
+                <label 
+                  for="shortDescription"
+                  class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                  >{{valuesForm.controls.productType.value == 1 ? 'Short Description' : 'Redirect Url'}}</label
+                >
+                <div class="mt-1 sm:col-span-2 sm:mt-0">
+                  <textarea
+                    id="shortDescription"
+                    formControlName="shortDescription"
+                    rows="3"
+                    class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  ></textarea>
+                </div>
+              </div> -->
+
+              <div 
+  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+>
+  <label 
+    for="shortDescription"
+    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+  >Short Description</label>
+  <div class="mt-1 sm:col-span-2 sm:mt-0">
+    <textarea
+      id="shortDescription"
+      formControlName="shortDescription"
+      rows="3"
+      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+    ></textarea>
+  </div>
+</div>
+
+<div 
+  *ngIf="valuesForm.controls.productType.value != 1"
+  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+>
+  <label 
+    for="redirectUrl"
+    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+  >Redirect Url</label>
+  <div class="mt-1 sm:col-span-2 sm:mt-0">
+    <input
+      id="redirectUrl"
+      formControlName="redirectUrl"
+      rows="3"
+      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+    >
+  </div>
+</div>
+
+
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="fullDescription"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Full Description</label
+                  >
+                  <div class="col-span-2">
+                    <div class="relative flex items-start">
+                      <div class="flex h-5 items-center mb-3">
+                        <input
+                          id="toggleHTMLCode"
+                          formControlName="toggleHTMLCode"
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        />
+                      </div>
+                      <div class="ml-3 text-sm">
+                        <label
+                          for="toggleHTMLCode"
+                          class="font-medium text-gray-700"
+                          >Use HTML</label
+                        >
+                      </div>
+                    </div>
+                    <textarea
+                      *ngIf="valuesForm.controls.toggleHTMLCode.value"
+                      name="fullDescription"
+                      class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      formControlName="fullDescription"
+                      id="fullDescription"
+                      cols="30"
+                      rows="20"
+                    ></textarea>
+                    
+                    <quill-editor
+                      *ngIf="!valuesForm.controls.toggleHTMLCode.value"
+                      id="fullDescription"
+                      formControlName="fullDescription"
+                      [styles]="{ height: '550px' }"
+                    ></quill-editor>
+                  </div>
+                </div>
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="about"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Admin Comment</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <textarea
+                      id="adminComment"
+                      name="adminComment"
+                      formControlName="adminComment"
+                      rows="3"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    ></textarea>
+                  </div>
+                </div>
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="about"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Meta Description</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <textarea
+                      id="metaDescription"
+                      name="metaDescription"
+                      formControlName="metaDescription"
+                      rows="6"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    ></textarea>
+                  </div>
+                </div>
+    
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="photo"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Image</label
+                  >
+    
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <div class="flex items-center">
+                      <div class="flex items-center">
+                        <span
+                          *ngFor="let image of images"
+                          class=" max-w-24 overflow-hidden bg-gray-100"
+                        >
+                          <img [src]="image?.url" [title]="image?.fileName" />
+                          
+    
+                          <!-- <svg
+                            class="h-full w-full text-gray-300"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z"
+                            />
+                          </svg> -->
+                        </span>
+                        <input
+                          type="file"
+                          #uploaderImage
+                          placeholder="Choose file"
+                          (change)="uploadImage(uploaderImage.files)"
+                          style="display: none"
+                        />
+    
+                        <button
+                          type="button"
+                          class="ml-5 rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                          *ngIf="progress == 0 || progress == 100"
+                          (click)="uploaderImage.click()"
+                        >
+                          Change
+                        </button>
+    
+                        <mat-progress-bar
+                          mode="determinate"
+                          *ngIf="progress > 0 && progress != 100"
+                          value="{{ progress }}"
+                        >
+                        </mat-progress-bar>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+    
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="displayOrder"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Display Order</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <input
+                      type="number"
+                      name="displayOrder"
+                      id="displayOrder"
+                      formControlName="displayOrder"
+                      autocomplete="off"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <div
+              class="space-y-6 divide-y divide-gray-200 pt-8 sm:space-y-5 sm:pt-5"
+            >
+              <div class="space-y-6 divide-y divide-gray-200 sm:space-y-5">
+                <div class="pt-6 sm:pt-5">
+                  <div role="group" aria-labelledby="label-email">
+                    <div class="sm:grid sm:grid-cols-3 sm:items-baseline sm:gap-4">
+                      <div>
+                        <div
+                          class="text-base font-medium text-gray-900 sm:text-sm sm:text-gray-700"
+                          id="label-email"
+                        ></div>
+                      </div>
+                      <div class="mt-4 sm:col-span-2 sm:mt-0">
+                        <div class="max-w-lg space-y-4">
+                          <div class="relative flex items-start">
+                            <div class="flex h-5 items-center">
+                              <input
+                                id="published"
+                                name="published"
+                                formControlName="published"
+                                type="checkbox"
+                                class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                              />
+                            </div>
+                            <div class="ml-3 text-sm">
+                              <label
+                                for="published"
+                                class="font-medium text-gray-700"
+                                >Published</label
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-6 sm:pt-5">
+                  <div role="group" aria-labelledby="label-notifications">
+                    <div class="sm:grid sm:grid-cols-3 sm:items-baseline sm:gap-4">
+                      <div>
+                        <div
+                          class="text-base font-medium text-gray-900 sm:text-sm sm:text-gray-700"
+                          id="label-notifications"
+                        >
+                          Attachments
+                        </div>
+                      </div>
+                      <div class="sm:col-span-2">
+                        <div class="max-w-lg">
+                          <div class="mt-4 space-y-4">
+                            <div class="flex items-center">
+                              <input
+                                type="file"
+                                #uploaderAttachment
+                                placeholder="Choose file"
+                                (change)="uploadFile(uploaderAttachment.files)"
+                                style="display: none"
+                              />
+    
+                              <button
+                                type="button"
+                                class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                                *ngIf="progress == 0 || progress == 100"
+                                (click)="uploaderAttachment.click()"
+                              >
+                                Upload
+                              </button>
+    
+                              <mat-progress-bar
+                                mode="determinate"
+                                *ngIf="progress > 0 && progress != 100"
+                                value="{{ progress }}"
+                              >
+                              </mat-progress-bar>
+                              <div class="flex flex-col ml-3">
+                                <div *ngFor="let image of attachments" class="">
+                                  <a
+                                    target="_blank"
+                                    [href]="image.url"
+                                    [title]="image.blob"
+                                    >{{ image.fileName }}</a
+                                  >
+                                  <button
+                                    type="button"
+                                    class="py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                                    (click)="removeAttachment(image)"
+                                  >
+                                    Remove
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-md bg-red-50 p-4" *ngIf="errors.length > 0">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <!-- Heroicon name: mini/x-circle -->
+                <svg
+                  class="h-5 w-5 text-red-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">
+                  There were {{ errors.length }} errors with your submission
+                </h3>
+                <div class="mt-2 text-sm text-red-700">
+                  <ul role="list" class="list-disc space-y-1 pl-5">
+                    <li *ngFor="let item of errors">{{ item }}</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5">
+            <div class="flex justify-end">
+              <button
+                type="button"
+                (click)="resetAll()"
+                class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                (click)="delete()"
+                class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Delete
+              </button>
+              <button
+                type="button"
+                [disabled]="loading"
+                [class.disabled:opacity-75]="loading"
+                (click)="save()"
+                class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div
+        class="my-2 sm:border-l sm:border-gray-300 sm:px-4"
+        *ngIf="selectedProductId && valuesForm.controls.productType.value == 1"
+      >
+        <h2 class="text-1xl font-bold">Forms</h2>
+        <div class="flex items-center mb-4">
+          <input 
+            type="text" 
+            class="flex-1 p-2 border-2 border-blue-600 rounded-lg outline-none" 
+            placeholder="Search Forms" 
+            [(ngModel)]="searchQuery" 
+            (input)="filterForms()">
+          <button 
+            *ngIf="searchQuery" 
+            class="ml-2 px-2 py-1 bg-gray-200 rounded-full focus:outline-none" 
+            (click)="clearSearch()">&times;
+          </button>
+        </div>
+        <div class="flex items-end mt-2" *ngFor="let item of filteredForms">
+          <div class="flex h-5 items-start">
+            <input
+              [id]="item.guid"
+              [name]="item.guid"
+              type="checkbox"
+              [(ngModel)]="item.checked"
+              (change)="toggleRole(item)"
+              class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+            />
+          </div>
+          <div class="ml-3 text-sm">
+            <label [for]="item.guid" class="font-medium text-gray-700">{{
+              item.name
+            }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+

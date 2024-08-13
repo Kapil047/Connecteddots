@@ -1,0 +1,388 @@
+
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+<div class="bg-white py-0 p-5">
+  <div class="mx-auto w-full px-0 lg:px-0">
+    <div class="mx-auto lg:mx-0 flex place-content-between">
+      <h2
+        class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mt-4"
+      >
+        {{ valuesForm.controls.propertyName.value | titlecase }}
+        
+      </h2>
+     
+    </div>
+  </div>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-3 grid-cols-1 mt-2  pt-2">
+  
+  <div class="col-span-4">
+    <form
+    [formGroup]="valuesForm"
+    class="space-y-8 divide-y divide-gray-200"
+    >
+    <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+    <div class="p-3 py-5 ">
+        <!-- First Column -->
+        <div class="space-y-8 divide-y divide-gray-200 sm:space-y-2">
+          <!-- Property Name -->
+          <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+            <label
+              for="propertyName"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Property Name</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                id="propertyName"
+                name="propertyName"
+                type="text"
+                formControlName="propertyName"
+                autocomplete="propertyName"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Address Line1 -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="addressLine1"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Address Line1</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                name="addressLine1"
+                formControlName="addressLine1"
+                id="addressLine1"
+                autocomplete="given-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Address Line2 -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="addressLine2"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Address Line2</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                name="addressLine2"
+                formControlName="addressLine2"
+                id="addressLine2"
+                autocomplete="given-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- City -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-2 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="city"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >City</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                name="city"
+                id="city"
+                formControlName="city"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Country -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="country"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Country</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <select
+                (change)="loadStates($event)"
+                name="country"
+                id="country"
+                formControlName="country"
+                autocomplete="country"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              >
+              <option value="">--Choose--</option>
+                <option
+                  *ngFor="let country of countries"
+                  [value]="country.id"
+                >
+                  {{ country.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <!-- State -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="state"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >State</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <select
+                name="state"
+                id="state"
+                formControlName="state"
+                autocomplete="state"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              >
+                <option *ngFor="let state of states" [value]="state.id">
+                  {{ state.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <!-- Postal Code -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="postalCode"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Postal Code</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                name="postalCode"
+                id="postalCode"
+                formControlName="postalCode"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+    
+          <!-- Property Type -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="propertyType"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Property Type</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <select
+                name="propertyType"
+                id="propertyType"
+                formControlName="propertyType"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              >
+                <option value="Commercial">Commercial</option>
+                <option value="Land">Land</option>
+                <option value="Condo">Condo</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sm:border-l border-gray-200 p-3 py-5">
+        <!-- Second Column -->
+        <div class="space-y-8 divide-y divide-gray-200 sm:space-y-2">
+          <!-- Price -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 "
+          >
+            <label
+              for="price"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Price</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="number"
+                name="price"
+                id="price"
+                formControlName="price"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Bedrooms -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="bedrooms"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Bedrooms</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="number"
+                name="bedrooms"
+                id="bedrooms"
+                formControlName="bedrooms"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Bathrooms -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="bathrooms"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Bathrooms</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="number"
+                name="bathrooms"
+                id="bathrooms"
+                formControlName="bathrooms"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- SquareFeet -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="squareFeet"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >SquareFeet</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                id="squareFeet"
+                name="squareFeet"
+                formControlName="squareFeet"
+                rows="3"
+                type="number"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Description -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="description"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Description</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <textarea
+                id="description"
+                name="description"
+                formControlName="description"
+                rows="3"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              ></textarea>
+            </div>
+          </div>
+          <!-- Listing Date -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="listingDate"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Listing Date</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="datetime-local"
+                id="listingDate"
+                name="listingDate"
+                formControlName="listingDate"
+                rows="3"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <!-- Active -->
+          <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <div class="xs:hidden"></div>
+            <div class="relative sm:col-span-2 flex items-end">
+              <div class="flex h-5 items-start">
+                <input
+                  id="active"
+                  name="active"
+                  formControlName="active"
+                  type="checkbox"
+                  class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="active" class="font-medium text-gray-700"
+                  >Active</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-5">
+      <div class="flex justify-end">
+        <button
+          (click)="resetAll()"
+          type="button"
+          class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Cancel
+        </button>
+        <button
+        *ngIf="action === 'edit'"
+        [disabled]="loading"
+        [class.disabled:opacity-75]="loading"
+        type="button"
+        (click)="delete()"
+        class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+      >
+        Delete
+      </button>
+        <button
+          [disabled]="loading"
+          [class.disabled:opacity-75]="loading"
+          type="button"
+          (click)="save()"
+          class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+    </form>
+  </div>
+</div>

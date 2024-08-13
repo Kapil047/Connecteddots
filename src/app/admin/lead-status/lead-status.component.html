@@ -1,0 +1,422 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="bg-white py-0 px-4 sm:px-0">
+  <div class="sm:flex sm:items-center" *ngIf="!showLeadStatusForm">
+    <div class="sm:flex-auto">
+      <h2 class="text-3xl font-bold tracking-tight text- gray-900 sm:text-4xl">
+        Lead Status
+      </h2>
+      <p class="mt-2 text-lg leading-8 text-gray-600">
+        A list of all the lead status.
+      </p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="add()"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+  <div class="mt-8 flex flex-col" *ngIf="!showLeadStatusForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full divide-y divide-gray-300">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Name
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Description
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Next Status
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Active
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Delete</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of leadStatuses">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{
+                    item.parentStatus
+                      ? item.parentStatus + " > " + item.name
+                      : item.name
+                  }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.description }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.nextStatus }}
+                </td>
+
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                  <a
+                    (click)="edit(item.id)"
+                    class="text-indigo-600 hover:text-indigo-900 cursor-pointer"
+                    >Edit</a
+                  >
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                 
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-0 flex flex-col" *ngIf="showLeadStatusForm">
+  <div *ngIf="showLeadStatusForm">
+    <!-- //grid-cols-3 -->
+    <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div class="col-span-2">
+        <div class="flex flex-col">
+          <form
+            [formGroup]="valuesForm"
+            class="space-y-8 divide-y divide-gray-200"
+          >
+            <div class="space-y-8 divide-y divide-gray-200 sm:space-y-2">
+              <div class="space-y-6 sm:space-y-5">
+                <div class="flex place-content-between">
+                  <h2
+                    class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+                  >
+                    {{ valuesForm.controls.name.value | titlecase }}
+                  </h2>
+                  <p class="mt-2 text-sm leading-8 text-gray-400 font-light">
+                    <a
+                      routerLink="/leadstatus/list"
+                      [style.color]="services.getTextColor()"
+                      class="hover:text-hover-color"
+                      >Lead Status</a
+                    >
+                    / {{ selectedLeadStatusId ? "Edit" : "Add" }} Lead Status
+                  </p>
+                </div>
+
+                <div class="space-y-6 sm:space-y-2">
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <label
+                      for="name"
+                      class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >
+                      Name
+                    </label>
+                    <div class="mt-1 sm:col-span-2 sm:mt-0">
+                      <input
+                        type="text"
+                        name="name"
+                        formControlName="name"
+                        id="name"
+                        autocomplete="off"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <label
+                      for="about"
+                      class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                      >Description</label
+                    >
+                    <div class="mt-1 sm:col-span-2 sm:mt-0">
+                      <textarea
+                        id="description"
+                        formControlName="description"
+                        rows="3"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      ></textarea>
+                    </div>
+                  </div>
+
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <div class="xs:hidden"></div>
+                    <div class="relative sm:col-span-2 flex items-end">
+                      <div class="flex h-5 items-start">
+                        <input
+                          id="active"
+                          name="active"
+                          formControlName="active"
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        />
+                      </div>
+                      <div class="ml-3 text-sm">
+                        <label for="active" class="font-medium text-gray-700">
+                          Active
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <label
+                      for="parentstatus"
+                      class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                      >Parent Status</label
+                    >
+                    <div class="mt-1 sm:col-span-2 sm:mt-0">
+                      <select
+                        name="parentstatus"
+                        id="parentstatus"
+                        formControlName="parentstatus"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      >
+                        <option value="">--Choose--</option>
+                        <option
+                          [value]="item.id"
+                          *ngFor="let item of leadStatuses"
+                        >
+                          {{ item.name }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <label
+                      for="nextStatusId"
+                      class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >
+                      Next Status Id
+                    </label>
+                    <div class="mt-1 sm:col-span-2 sm:mt-0">
+                      <input
+                        type="number"
+                        name="nextStatusId"
+                        formControlName="nextStatusId"
+                        id="nextStatusId"
+                        autocomplete="off"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      />
+                    </div>
+                  </div> -->
+
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <label
+                      for="nextStatusId"
+                      class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                      >Previous Status Id</label
+                    >
+                    <div class="mt-1 sm:col-span-2 sm:mt-0">
+                      <select
+                        name="previousStatusId"
+                        id="previousStatusId"
+                        formControlName="previousStatusId"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      >
+                        <option value="">--Choose--</option>
+                        <option
+                          [value]="item.id"
+                          *ngFor="let item of leadStatuses"
+                        >
+                          {{ item.name }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div
+                    class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                  >
+                    <div class="xs:hidden"></div>
+                    <div class="relative sm:col-span-2 flex items-end">
+                      <div class="flex h-5 items-start">
+                        <input
+                          id="inputRequried"
+                          name="inputRequried"
+                          formControlName="inputRequried"
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        />
+                      </div>
+                      <div class="ml-3 text-sm">
+                        <label
+                          for="inputRequried"
+                          class="font-medium text-gray-700"
+                        >
+                          Input Required
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <ng-container
+                    *ngIf="valuesForm.controls.inputRequried.value == true"
+                  >
+                    <div
+                      class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                    >
+                      <label
+                        for="inputControlType"
+                        class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                      >
+                        Input Control Type
+                      </label>
+                      <div class="mt-1 sm:col-span-2 sm:mt-0">
+                        <select
+                        name="inputControlType"
+                        id="inputControlType"
+                        formControlName="inputControlType"
+                        class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                      >
+                        <option value="single-line">Single-line</option>
+                        <option value="multi-line">Multi-line</option>
+                        <option value="options">Options</option>
+                        
+                      </select>
+                      </div>
+                    </div>
+
+                    <div
+                      class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+                    >
+                      <label
+                        for="inputNotes"
+                        class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                      >
+                        Input Notes
+                      </label>
+                      <div class="mt-1 sm:col-span-2 sm:mt-0">
+                        <textarea
+                          type="text"
+                          name="inputNotes"
+                          rows="5"
+                          formControlName="inputNotes"
+                          id="inputNotes"
+                          autocomplete="off"
+                          class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+              <div class="rounded-md bg-red-50 p-4" *ngIf="errors.length > 0">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <svg
+                      class="h-5 w-5 text-red-400"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <div class="ml-3">
+                    <h3 class="text-sm font-medium text-red-800">
+                      There were {{ errors.length }} errors with your submission
+                    </h3>
+                    <div class="mt-2 text-sm text-red-700">
+                      <ul role="list" class="list-disc space-y-1 pl-5">
+                        <li *ngFor="let item of errors">{{ item }}</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-5">
+                <div class="flex justify-end">
+                  <button
+                    (click)="resetAll()"
+                    type="button"
+                    class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                  *ngIf="action === 'edit'"
+                  type="button"
+                  (click)="delete()"
+                  class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                >
+                  Delete
+                </button>
+                  <button
+                    type="button"
+                    (click)="save()"
+                    [disabled]="loading"
+                    [class.disabled:opacity-75]="loading"
+                    class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                  >
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

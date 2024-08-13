@@ -1,0 +1,162 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="bg-white py-0 px-4 sm:px-0">
+  <div class="sm:flex sm:items-center" *ngIf="!showCustomerForm">
+    <div class="sm:flex-auto">
+      <h2 class="text-3xl font-bold tracking-tight text- gray-900 sm:text-4xl">
+        Customers
+      </h2>
+      <p class="mt-2 text-lg leading-8 text-gray-600">
+        A list of all the customers.
+      </p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="add()"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+  <!-- <div class="mt-8 flex flex-col" *ngIf="!showCustomerForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full divide-y divide-gray-300">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Name
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Email
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Phone
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Active
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Delete</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of customers">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{ item.firstName }} {{ item.lastName }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.email }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.mobile }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.active ? "Active" : "Inactive" }}
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                  <a
+                    (click)="edit('customer', item.guid)"
+                    class="text-indigo-600 hover:text-indigo-900 cursor-pointer"
+                    >Edit</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <!-- <div class="mt-8 flex flex-col" *ngIf="!showCustomerForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover">
+            <tfoot>
+              <tr>
+                <th>
+                  <input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/>
+                </th>
+                <th>
+                  <input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-first-name"/>
+                </th>
+                <th>
+                  <input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-last-name"/>
+                </th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  
+  <div class="mt-8 flex flex-col" *ngIf="!showCustomerForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover">
+            <tfoot>
+              <tr>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-email"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-active"/></th>
+                <th></th>
+                
+              </tr>
+            </tfoot>
+          </table>          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-0 flex flex-col" *ngIf="showCustomerForm">
+    <app-add-customer
+    (closeChange)="onCloseFromChild($event)" [close]="showCustomerForm"
+      [selectedCustomerId]="selectedCustomerId"
+      [action]="action"
+    ></app-add-customer>
+  </div>
+</div>

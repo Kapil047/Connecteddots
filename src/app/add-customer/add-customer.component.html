@@ -1,0 +1,486 @@
+
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+<div class="p-5">
+<div class="bg-white py-0">
+  <div class="px-0 lg:px-0">
+    <div class="mx-auto lg:mx-0 flex place-content-between">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        {{ valuesForm.controls.firstName.value | titlecase }}
+        {{ valuesForm.controls.lastName.value | titlecase }}
+      </h2>
+      <p class="mt-2 text-sm leading-8 text-gray-400  font-light">
+        <a routerLink="/customer/list" [style.color]="services.getTextColor()" class="hover:text-hover-color">Customers</a>  / {{ selectedCustomerId ? "Edit" : "Add" }} customer
+        <!-- {{ selectedCustomerId ? "Edit" : "Add" }} Customer -->
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+  <div class="col-span-2">
+    <form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
+      <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+        <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+          <div>
+            <h3 class="text-lg font-medium leading-6 text-gray-900"></h3>
+          </div>
+          <div class="space-y-2 sm:space-y-2">
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="email"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Email address</label
+              >
+              <div class="mt-1 sm:col-span-1 sm:mt-0">
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="password"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Password</label
+              >
+              <div class="mt-1 sm:col-span-1 sm:mt-0">
+                <input
+                  id="password"
+                  name="password"
+                  formControlName="password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  autocomplete="current-password"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+              <div class="mt-1 sm:col-span-1 sm:mt-0">
+                <button
+                  (click)="changePassword()"
+                  type="button"
+                  class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                >
+                  Change
+                </button>
+              </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+              <div class="xs:hidden"></div>
+              <div class="relative sm:col-span-2 flex items-end">
+                <div class="flex h-5 items-start">
+                  <input
+                    id="showPassword"
+                    (change)="showPassword = showPassword ? false : true"
+                    type="checkbox"
+                    class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  />
+                </div>
+                <div class="ml-3 text-sm">
+                  <label for="showPassword" class="font-medium text-gray-700"
+                    >Show Password</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="first-name"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >First name</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="first-name"
+                  formControlName="firstName"
+                  id="first-name"
+                  autocomplete="given-name"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="last-name"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Last name</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="last-name"
+                  id="last-name"
+                  formControlName="lastName"
+                  autocomplete="family-name"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="cellphone"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Cell Phone</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="cellphone"
+                  id="cellphone"
+                  formControlName="cellphone"
+                  autocomplete="family-name"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="gender"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Gender</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <select
+                  name="gender"
+                  id="gender"
+                  formControlName="gender"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                >
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="cellphone"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Father Name</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                name="fatherName"
+                id="fatherName"
+                formControlName="fatherName"
+                autocomplete="family-name"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              />
+            </div>
+          </div>
+          <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="cellphone"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Mother Name</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              name="motherName"
+              id="motherName"
+              formControlName="motherName"
+              autocomplete="family-name"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="dob"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >DOB</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              name="dob"
+              id="dob"
+              formControlName="dob"
+              autocomplete="family-name"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+        <div
+        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+      >
+        <label
+          for="Employment"
+          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+          >Employment</label
+        >
+        <div class="mt-1 sm:col-span-2 sm:mt-0">
+          <input
+            type="text"
+            name="employment"
+            id="employment"
+            formControlName="employment"
+            autocomplete="family-name"
+            class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+          />
+        </div>
+      </div>
+      <div
+        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+      >
+        <label
+          for="annualIncome"
+          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+          >AnnualIncome</label
+        >
+        <div class="mt-1 sm:col-span-2 sm:mt-0">
+          <input
+            type="text"
+            name="annualIncome"
+            id="annualIncome"
+            formControlName="annualIncome"
+            autocomplete="family-name"
+            class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+          />
+        </div>
+      </div>
+      <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="communicationAddress"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Communication Address</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <textarea
+                  id="communicationAddress"
+                  name="communicationAddress"
+                  formControlName="communicationAddress"
+                  rows="3"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                ></textarea>
+              </div>
+            </div>
+            <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <label
+              for="PermanentAddress"
+              class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+              >Permanent Address</label
+            >
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <textarea
+                id="PermanentAddress"
+                name="PermanentAddress"
+                formControlName="PermanentAddress"
+                rows="3"
+                class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              ></textarea>
+            </div>
+          </div>
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="adminComment"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Admin Comment</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <textarea
+                  id="adminComment"
+                  name="adminComment"
+                  formControlName="adminComment"
+                  rows="3"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                ></textarea>
+              </div>
+            </div>
+            <!-- <div class="relative flex items-end">
+              <div class="flex h-5 items-center">
+                <input
+                  id="isTaxExempt"
+                  name="isTaxExempt"
+                  formControlName="isTaxExempt"
+                  type="checkbox"
+                  class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="isTaxExempt" class="font-medium text-gray-700"
+                  >Is Tax Exempt</label
+                >
+              </div>
+            </div> -->
+            <div
+            class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+          >
+            <div class="xs:hidden"></div>
+            <div class="relative sm:col-span-2 flex items-end">
+              <div class="flex h-5 items-start">
+                <input
+                  id="isTaxExempt"
+                  name="isTaxExempt"
+                  formControlName="isTaxExempt"
+                  type="checkbox"
+                  class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="isTaxExempt" class="font-medium text-gray-700"
+                  >Is Tax Exempt</label
+                >
+              </div>
+            </div>
+          </div>
+     
+           <!-- photo -->
+           <div 
+           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+         >
+           <label
+             for="file"
+             class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2 "
+             > Upload Photo</label
+           >
+           <div class="mt-1 sm:mt-0">
+             <input
+               type="file"
+               #uploaderPhoto
+               placeholder="Choose file"
+               (change)="uploadFile(uploaderPhoto.files,'photo')"
+               style="display: none"
+             />
+             <button
+               type="button"
+               (click)="uploaderPhoto.click()"
+               class="btn border-gray-300 px-5 "
+             >
+               <svg
+                 xmlns="http://www.w3.org/2000/svg"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke-width="1.5"
+                 stroke="currentColor"
+                 class="w-6 h-6"
+               >
+                 <path
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
+                 />
+               </svg>
+               Upload files(s)
+             </button>
+            
+           
+           </div>
+          </div>
+          <!-- *ngIf="fileUploadEnable" -->
+          <div  class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+            <dt class="text-sm font-medium leading-6 text-gray-900"></dt>
+            <dd class="mt-2 text-sm text-gray-900 sm:col-span-1 sm:mt-0">
+              <ul
+                role="list"
+                class="divide-y divide-gray-100 rounded-md border border-gray-200"
+              >
+              <!-- class?.attachments -->
+                <li
+                  class="flex items-center justify-between py-4 pl-4 pr-5 text-sm leading-6"
+                >
+                  <div class="flex w-0 flex-1 items-center">
+                    <svg
+                      class="h-5 w-5 flex-shrink-0 text-gray-400"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <!-- *ngIf="!selectedAssignmentId" -->
+                    <div  class="ml-4 flex min-w-0 flex-1 gap-2">
+                      <a class="truncate font-medium hover:text-gray-400"
+                      target="_blank"
+                      [href]="photo.url"
+                      [download]="photo.url"
+                        >{{photo.fileName}}</a
+                      >
+                    
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5">
+        <div class="flex justify-end">
+          <button
+            (click)="resetAll()"
+            type="button"
+            class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Cancel
+          </button>
+          <button
+          *ngIf="action === 'edit'"
+          [disabled]="loading"
+          [class.disabled:opacity-75]="loading"
+          type="button"
+          (click)="delete()"
+          class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Delete
+        </button>
+          <button
+            [disabled]="loading"
+            [class.disabled:opacity-75]="loading"
+            type="button"
+            (click)="save()"
+            class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+</div>

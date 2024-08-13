@@ -1,0 +1,232 @@
+<!-- Off-canvas menu for mobile, show/hide based on off-canvas menu state. -->
+<div class="relative z-40 md:hidden" role="dialog" aria-modal="true"  >
+    <!--
+        Off-canvas menu backdrop, show/hide based on off-canvas menu state.
+  
+        Entering: "transition-opacity ease-linear duration-300"
+          From: "opacity-0"
+          To: "opacity-100"
+        Leaving: "transition-opacity ease-linear duration-300"
+          From: "opacity-100"
+          To: "opacity-0"
+      -->
+    <div class="fixed inset-0 bg-gray-600 bg-opacity-75" *ngIf="showMenu"></div>
+  
+    <div class="fixed inset-0 z-40 flex" *ngIf="showMenu">
+      <!--
+          Off-canvas menu, show/hide based on off-canvas menu state.
+  
+          Entering: "transition ease-in-out duration-300 transform"
+            From: "-translate-x-full"
+            To: "translate-x-0"
+          Leaving: "transition ease-in-out duration-300 transform"
+            From: "translate-x-0"
+            To: "-translate-x-full"
+        -->
+      <div class="relative flex w-full max-w-xs flex-1 flex-col bg-white"
+      *ngIf="showMenu"
+      >
+        <!--
+            Close button, show/hide based on off-canvas menu state.
+  
+            Entering: "ease-in-out duration-300"
+              From: "opacity-0"
+              To: "opacity-100"
+            Leaving: "ease-in-out duration-300"
+              From: "opacity-100"
+              To: "opacity-0"
+          -->
+        <div class="absolute top-0 right-0 -mr-12 pt-2" *ngIf="showMenu">
+          <button
+          (click)="showMenu = false"
+            type="button"
+            class="ml-1 flex h-10 w-10 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+          >
+            <span class="sr-only">Close sidebar</span>
+            <!-- Heroicon name: outline/x-mark -->
+            <svg 
+              class="h-6 w-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+  
+        <div class="h-0 flex-1 overflow-y-auto pt-5 pb-4" id="sidebarOpen" *ngIf=" showMenu == true">
+          <div class="flex flex-shrink-0 items-center px-4">
+            <img 
+              class="h-8 w-auto"
+              [src]="logo"
+              alt="dashboard "
+            />
+          </div>
+          <nav class="mt-5 space-y-1 px-2" >
+            <!-- Current: "bg-gray-100 text-gray-900", Default: "text-gray-600 hover:bg-gray-50 hover:text-gray-900" -->
+            <div *ngFor="let item of sideNav;let i=index">
+            <a
+              *ngIf="item.display"
+              [routerLink]="item.path"
+              (click)="expand(i)"
+              [class.bg-gray-100]="i == expandedIndex"
+             
+              class=" text-gray-900 group flex items-center px-2 py-2 text-base font-medium rounded-md"
+            >
+              <div [innerHTML]="item.icon"></div>
+              <span class="ml-2">{{ item.title }}</span>
+            </a>
+            <div
+                *ngIf="item.child"
+                class="space-y-1"
+                [class.hidden]="i != expandedIndex"
+                id="sub-menu-1"
+              >
+                <ng-container *ngFor="let child of item.child">
+                  <a
+                   (click)="showMenu=false"
+                    [routerLink]="[child.path]"
+                    class="group cursor-pointer flex w-full items-center rounded-md py-2 pl-11 pr-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  >
+                    {{ child.title }}
+                  </a>
+                </ng-container>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="flex flex-shrink-0 border-t border-gray-200 p-4">
+          <a  class="group block flex-shrink-0">
+            <div class="flex items-center">
+              <div>
+                <span
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-500"
+                >
+                  <span class="text-xs font-medium leading-none text-white"
+                    >{{ customer?.FirstName[0] }}{{ customer?.LastName[0] }}</span
+                  >
+                </span>
+              </div>
+              
+              <div class="ml-3">
+                <p
+                  class="text-base font-medium text-gray-700 group-hover:text-gray-900"
+                >
+                  {{ customer?.FirstName }} {{ customer?.LastName }}
+                </p>
+                <p
+                  class="text-sm font-medium text-gray-500 group-hover:text-gray-700"
+                >
+                  <span (click)="logout()">Logout</span>
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+  
+      <div class="w-14 flex-shrink-0">
+        <!-- Force sidebar to shrink to fit close icon -->
+      </div>
+    </div>
+
+
+
+    
+  </div>
+
+
+
+
+
+
+
+
+  
+  <!-- Static sidebar for desktop -->
+  <div class="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col">
+    <!-- Sidebar component, swap this element with another sidebar if you like -->
+    <div
+      class="flex flex-grow flex-col overflow-y-auto border-r border-gray-200 bg-white pt-5 pb-4"
+    >
+      <div class="flex flex-shrink-0 items-center px-4">
+        <img 
+          class="h-12 w-auto"
+          [src]="services.logo()"
+          alt="dashboard"
+        />                        
+      </div>
+      <div class="mt-5 flex flex-grow flex-col">
+        <nav class="lex-1 space-y-1 bg-white px-2">
+          <!-- Current: "bg-gray-100 text-gray-900", Default: "text-gray-600 hover:bg-gray-50 hover:text-gray-900" -->
+          <div *ngFor="let item of sideNav; let i = index">
+            <ng-container >
+              <a
+                (click)="expand(i)"
+                [class.bg-gray-100]="i == expandedIndex"
+                class=" cursor-pointer text-gray-900 group flex items-center px-2 py-2 text-sm font-medium rounded-md"
+              >
+                <div [innerHTML]="item.icon"></div>
+                <span class="ml-2">{{ item.title }}</span>
+              </a>
+              <div
+                *ngIf="item.child"
+                class="space-y-1"
+                [class.hidden]="i != expandedIndex"
+                id="sub-menu-1"
+              >
+                <ng-container *ngFor="let child of item.child">
+                  <a
+                   (click)="showMenu=false"
+                    [routerLink]="[child.path]"
+                    class="group cursor-pointer flex w-full items-center rounded-md py-2 pl-11 pr-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  >
+                    {{ child.title }}
+                  </a>
+                </ng-container>
+              </div></ng-container
+            >
+          </div>
+        </nav>
+      </div>
+  
+      <div class="flex flex-shrink-0 border-t border-gray-200 p-4">
+        <a href="/" class="group block w-full flex-shrink-0">
+          <div class="flex items-center">
+            <div>
+              <span
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-500"
+              >
+                <span class="text-xs font-medium leading-none text-white"
+                  >{{ customer?.FirstName[0] }}{{ customer?.LastName[0] }}</span
+                >
+              </span>
+            </div>
+            <div class="ml-3">
+              <p
+                class="text-sm font-medium text-gray-700 group-hover:text-gray-900"
+              >
+                {{ customer?.FirstName }} {{ customer?.LastName }}
+              </p>
+              <p
+                class="text-xs font-medium text-gray-500 group-hover:text-gray-700"
+              >
+              <span (click)="logout()">Logout</span>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  
+  

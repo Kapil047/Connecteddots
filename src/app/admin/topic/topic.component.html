@@ -1,0 +1,573 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+<div class="bg-white py-0 px-4 sm:px-0">
+  <div class="sm:flex sm:items-center" *ngIf="!showtopicForm">
+    <div class="sm:flex-auto">
+      <h1 class="text-xl font-semibold text-gray-900">Topics(Pages)</h1>
+      <p class="mt-2 text-sm text-gray-700">A list of all the pages.</p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="showtopicForm = true"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+  <!-- <div class="mt-8 flex flex-col" *ngIf="!showtopicForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full border-separate" style="border-spacing: 0">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Title
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 hidden border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
+                >
+                  Published
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 hidden border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter lg:table-cell"
+                >
+                  Password Protected
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Include in top menu
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Include in footer (column 1)
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Include in footer (column 2)
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Include in footer (column 3)
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Display Order
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of topics">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{ item.title }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden sm:table-cell"
+                >
+                  {{ item.published }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.isPasswordProtected }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.includeInTopMenu }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.includeInFooterColumn1 }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.includeInFooterColumn2 }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.includeInFooterColumn3 }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                  {{ item.displayOrder }}
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                  <a
+                    (click)="edit(item.id)"
+                    class="text-indigo-600 hover:text-indigo-900"
+                    >Edit<span class="sr-only">, Edit</span></a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+
+  <div class="mt-8 flex flex-col" *ngIf="!showtopicForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover">
+            <tfoot>
+              <tr>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-published"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-email"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-active"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/></th>
+                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-email"/></th>
+                <!-- <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-active"/></th> -->
+                <th></th>
+                
+              </tr>
+            </tfoot>
+          </table>          
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-8 flex flex-col" *ngIf="showtopicForm">
+    <form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
+      <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+        <div class="space-y-6 sm:space-y-5">
+          <div class="mx-auto lg:mx-0 flex place-content-between">
+            <div>
+              <h3 class="text-lg font-medium leading-6 text-gray-900">Add</h3>
+              <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                Please enter the required information below.
+              </p>
+            </div>
+            <p class="mt-2 text-sm leading-8 text-gray-400 font-light">
+              <a
+                routerLink="/topic/list"
+                [style.color]="services.getTextColor()"
+                class="hover:text-hover-color"
+                >Topics</a
+              >
+              / {{ selectedtopicId ? "Edit" : "Add" }} topic
+            </p>
+          </div>
+
+          <div class="space-y-6 sm:space-y-2">
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="title"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Title</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  (keyup)="changeName($event)"
+                  type="text"
+                  name="title"
+                  formControlName="title"
+                  id="title"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+            <!-- <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="body"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Body</label
+              >
+              <div class="col-span-2">
+                <textarea formControlName="body" name="body" id="" cols="30" rows="10"></textarea>
+               
+              </div>
+              <quill-editor
+                  *ngIf="!valuesForm.controls.toggleHTMLCode.value"
+                  id="body"
+                  formControlName="body"
+                  [styles]="{ height: '250px' }"
+                ></quill-editor>
+            </div> -->
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="body"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Body</label
+              >
+              <div class="col-span-2">
+                <div class="relative flex items-start">
+                  <div class="flex h-5 items-center mb-3">
+                    <input
+                      id="toggleHTMLCode"
+                      formControlName="toggleHTMLCode"
+                      type="checkbox"
+                      class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    />
+                  </div>
+                  <div class="ml-3 text-sm">
+                    <label
+                      for="toggleHTMLCode"
+                      class="font-medium text-gray-700"
+                      >Use HTML</label
+                    >
+                  </div>
+                </div>
+                <textarea
+                  *ngIf="valuesForm.controls.toggleHTMLCode.value"
+                  name="body"
+                  class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  formControlName="body"
+                  id="body"
+                  cols="30"
+                  rows="20"
+                ></textarea>
+                <quill-editor
+                  *ngIf="!valuesForm.controls.toggleHTMLCode.value"
+                  id="body"
+                  formControlName="body"
+                  [styles]="{ height: '250px' }"
+                ></quill-editor>
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="about"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Password</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <div class="flex items-center">
+                  <input
+                    id="isPasswordProtected"
+                    formControlName="isPasswordProtected"
+                    name="isPasswordProtected"
+                    type="checkbox"
+                    class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  />
+                  <label
+                    for="isPasswordProtected"
+                    class="ml-3 block text-sm font-medium text-gray-700"
+                    >Password protected</label
+                  >
+                </div>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  formControlName="password"
+                  autocomplete="off"
+                  class="mt-2 block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="displayOrder"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Display Order</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="number"
+                  name="displayOrder"
+                  id="displayOrder"
+                  formControlName="displayOrder"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="slug"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Search engine friendly page name</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="slug"
+                  id="slug"
+                  formControlName="slug"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="metaTitle"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Meta title</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="metaTitle"
+                  id="metaTitle"
+                  formControlName="metaTitle"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="metaKeywords"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Meta keywords</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="metaKeywords"
+                  id="metaKeywords"
+                  formControlName="metaKeywords"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="metaDescription"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Meta Description</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <textarea
+                  id="metaDescription"
+                  name="metaDescription"
+                  formControlName="metaDescription"
+                  rows="3"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                ></textarea>
+              </div>
+            </div>
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="systemName"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >System Name</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  type="text"
+                  name="systemName"
+                  id="systemName"
+                  formControlName="systemName"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="space-y-6 divide-y divide-gray-200 pt-8 sm:space-y-5 sm:pt-2"
+        >
+          <div class="space-y-6 divide-y divide-gray-200 sm:space-y-5">
+            <div class="pt-6 sm:pt-2">
+              <div role="group" aria-labelledby="label-email">
+                <div class="sm:grid sm:grid-cols-3 sm:items-baseline sm:gap-4">
+                  <div>
+                    <div
+                      class="text-base font-medium text-gray-900 sm:text-sm sm:text-gray-700"
+                      id="label-email"
+                    ></div>
+                  </div>
+                  <div class="mt-4 sm:col-span-2 sm:mt-0">
+                    <div class="max-w-lg space-y-4">
+                      <div class="relative flex items-start">
+                        <div class="flex h-5 items-center">
+                          <input
+                            id="published"
+                            name="published"
+                            formControlName="published"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div class="ml-3 text-sm">
+                          <label
+                            for="published"
+                            class="font-medium text-gray-700"
+                            >Published</label
+                          >
+                        </div>
+                      </div>
+                      <div class="relative flex items-start">
+                        <div class="flex h-5 items-center">
+                          <input
+                            id="includeInTopMenu"
+                            name="includeInTopMenu"
+                            formControlName="includeInTopMenu"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div class="ml-3 text-sm">
+                          <label
+                            for="includeInTopMenu"
+                            class="font-medium text-gray-700"
+                            >Include in top menu</label
+                          >
+                        </div>
+                      </div>
+                      <div class="relative flex items-start">
+                        <div class="flex h-5 items-center">
+                          <input
+                            id="includeInFooterColumn1"
+                            name="includeInFooterColumn1"
+                            formControlName="includeInFooterColumn1"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div class="ml-3 text-sm">
+                          <label
+                            for="includeInFooterColumn1"
+                            class="font-medium text-gray-700"
+                            >Include in footer (column 1)</label
+                          >
+                        </div>
+                      </div>
+                      <div class="relative flex items-start">
+                        <div class="flex h-5 items-center">
+                          <input
+                            id="includeInFooterColumn2"
+                            name="includeInFooterColumn2"
+                            formControlName="includeInFooterColumn2"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div class="ml-3 text-sm">
+                          <label
+                            for="includeInFooterColumn2"
+                            class="font-medium text-gray-700"
+                            >Include in footer (column 2)</label
+                          >
+                        </div>
+                      </div>
+                      <div class="relative flex items-start">
+                        <div class="flex h-5 items-center">
+                          <input
+                            id="includeInFooterColumn3"
+                            name="includeInFooterColumn3"
+                            formControlName="includeInFooterColumn3"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div class="ml-3 text-sm">
+                          <label
+                            for="includeInFooterColumn3"
+                            class="font-medium text-gray-700"
+                            >Include in footer (column 3)</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5">
+        <div class="flex justify-end">
+          <button
+            type="button"
+            (click)="resetAll()"
+            class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Cancel
+          </button>
+          <button
+            *ngIf="action === 'edit'"
+            type="button"
+            (click)="delete()"
+            class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            [disabled]="loading"
+            [class.disabled:opacity-75]="loading"
+            (click)="save()"
+            class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

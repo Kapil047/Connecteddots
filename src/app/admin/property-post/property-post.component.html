@@ -1,0 +1,81 @@
+<div>
+    <h1 class="text-2xl text-center mt-4 font-bold mb-6">Property Posting Form</h1>
+
+      <div class="max-w-xl mx-auto bg-white p-6 rounded-md shadow-md mt-4">
+        <h2 class="text-lg font-semibold mb-4">Start posting your property</h2>
+      
+        <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-1">You're looking to</label>
+            <div class="flex space-x-4">
+              <label class="flex items-center">
+                <input type="radio" formControlName="transactionType" value="Buy">
+                <span class="ml-2">Buy</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" formControlName="transactionType" value="Sell">
+                <span class="ml-2">Sell</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-1">Choose what you want</label>
+            <div class="flex space-x-4">
+              <label class="flex items-center">
+                <input type="radio" formControlName="propertyType" value="Residential">
+                <span class="ml-2">Residential</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" formControlName="propertyType" value="Commercial">
+                <span class="ml-2">Commercial</span>
+              </label>
+            </div>
+          </div>
+          <div class="mb-4 grid grid-cols-2 gap-4">
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Flat/Apartment'}" 
+                    (click)="selectProperty('Flat/Apartment')">Flat/Apartment</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Independent house/Villa'}" 
+                    (click)="selectProperty('Independent house/Villa')">Independent house/Villa</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Independent/Builder floor'}" 
+                    (click)="selectProperty('Independent/Builder floor')">Independent/Builder floor</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === '1RK/Studio apartment'}" 
+                    (click)="selectProperty('1RK/Studio apartment')">1RK/Studio apartment</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Service apartment'}" 
+                    (click)="selectProperty('Service apartment')">Service apartment</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Farm house'}" 
+                    (click)="selectProperty('Farm house')">Farm house</button>
+            <button type="button" class="border rounded-md py-2 px-4 text-sm" 
+                    [ngClass]="{'bg-blue-500 text-white': selectedPropertyCategory === 'Others'}" 
+                    (click)="selectProperty('Others')">Others</button>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-1">Get in Touch:</label>
+            <input type="email" placeholder="Email" class="w-full border rounded-md py-2 px-4 mb-2" formControlName="email">
+            <div *ngIf="propertyForm.get('email')?.invalid && (propertyForm.get('email')?.dirty || propertyForm.get('email')?.touched)">
+                <div *ngFor="let error of errorMessages.email" class="text-red-500 text-sm mt-1">
+                  <span *ngIf="propertyForm.get('email')?.hasError(error.type)">{{ error.message }}</span>
+                </div>
+              </div>
+            <!-- <div class="text-center">and</div> -->
+            <input type="tel" placeholder="Phone no" class="w-full border rounded-md py-2 px-4" formControlName="phone">
+            <div *ngIf="propertyForm.get('phone')?.invalid && (propertyForm.get('phone')?.dirty || propertyForm.get('phone')?.touched)">
+                <div *ngFor="let error of errorMessages.phone" class="text-red-500 text-sm mt-1">
+                  <span *ngIf="propertyForm.get('phone')?.hasError(error.type)">{{ error.message }}</span>
+                </div>
+              </div>
+          </div>
+          
+          <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-md" [disabled]="propertyForm.invalid">Contact us</button>
+          <!-- <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-md" [disabled]="propertyForm.invalid">Contact us</button> -->
+        </form>
+      </div>
+      
+      
+  </div>

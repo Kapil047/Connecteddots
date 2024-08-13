@@ -1,0 +1,25 @@
+<div class="bg-white">
+  <div class="mx-auto max-w-7xl px-0 lg:px-0">
+    <div class="flex flex-nowrap gap-4 mt-16">
+      <div *ngFor="let item of categories" class="flex flex-col items-start justify-between card">
+        <div class="relative w-full">
+          <img *ngIf="item.picture?.url" [src]="item.picture.url" [alt]="item.picture.fileName" class="reduced-size-img rounded-2xl bg-gray-100 object-cover">
+          <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10"></div>
+        </div>
+        <div class="max-w-xl">
+          <div class="group relative">
+            <h3 class="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
+              <a href="#">
+                <span class="absolute inset-0"></span>
+                {{item.name}}
+              </a>
+            </h3>
+            <p class="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{{item.description}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

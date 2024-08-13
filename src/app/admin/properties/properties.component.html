@@ -1,0 +1,112 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="bg-white py-0 px-4 sm:px-0">
+  <div class="sm:flex sm:items-center" *ngIf="!showPropertyForm">
+    <div class="sm:flex-auto">
+      <h2 class="text-3xl font-bold tracking-tight text- gray-900 sm:text-4xl">
+        Properties
+      </h2>
+      <p class="mt-2 text-lg leading-8 text-gray-600">
+        A list of all the properties.
+      </p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="add()"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+  <div class="mt-8 flex flex-col" *ngIf="!showPropertyForm">
+    <div class="overflow-x-auto my-2 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full divide-y divide-gray-300">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Property Name
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Property Type
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Active
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of properties">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{ item.propertyName }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.propertyType }}
+                </td>
+
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500"
+                >
+                  {{ item.isActive }}
+                </td>
+
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                  <a
+                    (click)="edit('property', item.guid)"
+                    class="text-indigo-600 hover:text-indigo-900 cursor-pointer"
+                    >Edit</a
+                  >
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+                 
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-0 flex flex-col" *ngIf="showPropertyForm">
+    <p class="mt-2 text-sm leading-8 text-gray-400  font-light absolute right-0 right-5">
+      <a routerLink="/properties/list" [style.color]="services.getTextColor()" class="hover:text-hover-color">Property</a>  / {{ selectedPropertyId ? "Edit" : "Add" }} Property
+     </p>
+    <app-add-property (closeChange)="onCloseFromChild($event)" [close]="showPropertyForm" [selectedPropertyId]="selectedPropertyId" [action]="action"></app-add-property>
+
+    
+  </div>
+</div>

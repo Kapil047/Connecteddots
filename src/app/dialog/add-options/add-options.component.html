@@ -1,0 +1,81 @@
+
+<div class="mt-5 p-5 flex flex-col">
+    <div class="grid ">
+      <div class="col-span-2">
+        <form
+          [formGroup]="AnswerForm"
+          class="space-y-8 divide-y divide-gray-200"
+        >
+          <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+            <div class="space-y-6 sm:space-y-5-4">
+              
+              <div class="space-y-6 sm:space-y-5">
+                  <div>
+                      <h2
+                        class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+                      >
+                        Option
+                      </h2>
+                    
+                    </div>
+
+                <div
+                  class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-5"
+                >
+                  <label
+                    for="text"
+                    class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                    >Text</label
+                  >
+                  <div class="mt-1 sm:col-span-2 sm:mt-0">
+                    <input
+                      id="text"
+                      rows="5"
+                      name="text"
+                      formControlName="text"
+                      class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                    />
+                  </div>
+                </div>
+
+             
+
+              
+
+                <!-- //	batch// -->
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5">
+            <div class="flex justify-center">
+              <button
+                (click)="resetAll()"
+                type="button"
+                class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Cancel
+              </button>
+              <button
+                [disabled]="loading"
+                [class.disabled:opacity-75]="loading"
+                type="button"
+                (click)="saveAnswer()"
+                class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    
+    </div>
+
+
+  
+
+
+  </div>
+
+
