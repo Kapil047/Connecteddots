@@ -185,4 +185,14 @@ export const ROUTES: RouteInfo[] = [
       },
     ],
   },
+  {
+    path: "/traceability/list",
+    title: "Traceability",
+    pageName: "Traceability",
+    type: "sub",
+    icontype: "ni-hat-3 text-primary",
+    isCollapsed: true,
+    roles: ["Rep", "Administrator", "SuperAdmin"],
+    modes:["lite", "full", "whitelabel"],
+  },
 ];

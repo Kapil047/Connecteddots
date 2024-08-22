@@ -45,6 +45,7 @@ import { ViewcitiesComponent } from "../viewcities/viewcities.component";
 import { DataTablesModule } from "angular-datatables";
 import { SubmissionsComponent } from "./submissions/submissions.component";
 import { AssignRoleComponent } from "./assign-role/assign-role.component";
+import { TraceabilityComponent } from "./traceability/traceability.component";
 
 const routes: Routes = [
   {
@@ -88,6 +89,21 @@ const routes: Routes = [
     path: "emailmanager/:action",
     component: EmailmanagerComponent,
     title: "Email Manager",
+  },
+  {
+    path: "traceability",
+    redirectTo: "traceability/list",
+    pathMatch: "full",
+  },
+  {
+    path: "traceability/:action/:id",
+    component: TraceabilityComponent,
+    title: "traceability",
+  },
+  {
+    path: "traceability/:action",
+    component: TraceabilityComponent,
+    title: "traceability",
   },
   {
     path: "settings",
@@ -269,6 +285,7 @@ const quillmodules = {
     DashboardComponent,
     TopicComponent,
     EmailmanagerComponent,
+    TraceabilityComponent,
     CustomersComponent,
     PagesinrolesComponent,
     UploadUsingLinkComponent,
