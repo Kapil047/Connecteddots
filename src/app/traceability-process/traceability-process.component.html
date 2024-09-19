@@ -1,0 +1,132 @@
+<div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+  <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+    <div class="space-y-8 sm:space-y-4 divide-y divide-gray-300">
+      <h1 class="text-xl font-semibold text-gray-900">
+        Enter your textile details
+      </h1>
+      <div class="grid grid-cols-2">
+        <div>
+            {{displayJson()}}
+
+            <app-tree-node [data]="json.suppliers"></app-tree-node>
+        </div>
+        <div>
+          <form [formGroup]="supplierForm">
+            <div class="pt-4">
+              <div class="flex items-center space-x-3">
+                <input
+                  type="text"
+                  readonly="true"
+                  placeholder="Product Name"
+                  class="block w-full max-w-lg rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base p-3"
+                />
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <label
+                for="supplierName"
+                class="block text-base font-medium text-gray-800"
+              >
+                Supplier name
+              </label>
+              <mat-form-field
+                class="block w-full p-0 max-w-lg rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                appearance="outline"
+              >
+                <input
+                  type="text"
+                  placeholder="Search suppliers..."
+                  matInput
+                  [matAutocomplete]="auto"
+                  formControlName="supplier"
+                />
+                <mat-autocomplete
+                  #auto="matAutocomplete"
+                  [displayWith]="displaySupplier"
+                >
+                  <mat-option
+                    *ngFor="let user of filteredUsers | async"
+                    [value]="user"
+                  >
+                    {{ user.firstName }} {{ user.lastName }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+            <div class="pt-4">
+              <label
+                for="supplierType"
+                class="block text-base font-medium text-gray-800"
+              >
+                Supplier type
+              </label>
+              <div class="flex items-center space-x-5 mt-2">
+                <button
+                  type="button"
+                  [ngClass]="{
+                    'bg-indigo-600 text-white': selectedType === 'manufacturer',
+                    'bg-gray-200 text-gray-900': selectedType !== 'manufacturer'
+                  }"
+                  (click)="selectedType = 'manufacturer'"
+                  class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
+                >
+                  Manufacturer
+                </button>
+                <button
+                  type="button"
+                  [ngClass]="{
+                    'bg-indigo-600 text-white': selectedType === 'trader',
+                    'bg-gray-200 text-gray-900': selectedType !== 'trader'
+                  }"
+                  (click)="selectedType = 'trader'"
+                  class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
+                >
+                  Trader/Agent
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <label class="block text-base font-medium text-gray-800">
+                Do you work with subcontractors?
+              </label>
+              <div class="ml-0 pt-2 flex items-center space-x-4">
+                <input
+                  type="radio"
+                  id="subcontractorsYes"
+                  formControlName="subcontractor"
+                  value="yes"
+                  class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500"
+                />
+                <label for="subcontractorsYes" class="text-base text-gray-800"
+                  >Yes</label
+                >
+                <input
+                  type="radio"
+                  id="subcontractorsNo"
+                  formControlName="subcontractor"
+                  value="no"
+                  class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500"
+                />
+                <label for="subcontractorsNo" class="text-base text-gray-800"
+                  >No</label
+                >
+              </div>
+            </div>
+
+            <div class="flex justify-end mt-4 border-t pt-2">
+              <button
+                type="button"
+                class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition-colors duration-200 ease-in-out"
+                (click)="add()"
+              >
+                Add
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -46,6 +46,10 @@ import { DataTablesModule } from "angular-datatables";
 import { SubmissionsComponent } from "./submissions/submissions.component";
 import { AssignRoleComponent } from "./assign-role/assign-role.component";
 import { TraceabilityComponent } from "./traceability/traceability.component";
+import { TraceabilityProcessComponent } from "../traceability-process/traceability-process.component";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { TreenodeComponent } from "../shared/treenode/treenode.component";
 
 const routes: Routes = [
   {
@@ -308,7 +312,8 @@ const quillmodules = {
     AddCustomerComponent,
     ViewcitiesComponent,
     SubmissionsComponent,
-    AssignRoleComponent
+    AssignRoleComponent,
+    TraceabilityProcessComponent,
   ],
   imports: [
     CommonModule,
@@ -318,17 +323,20 @@ const quillmodules = {
     MatTabsModule,
     MatDialogModule,
     MatAutocompleteModule,
+    MatInputModule,
+    MatFormFieldModule,
     MatOptionModule,
     AsyncPipe,
     RouterModule.forChild(routes),
     QuillModule.forRoot({
-      modules: {
-        syntax: false,
-        toolbar: quillmodules.toolbar,
-      },
+        modules: {
+            syntax: false,
+            toolbar: quillmodules.toolbar,
+        },
     }),
-    DataTablesModule
-  ],
+    DataTablesModule,
+    TreenodeComponent
+],
   exports: [],
 })
 export class AdminModule {}

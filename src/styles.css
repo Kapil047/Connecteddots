@@ -1,77 +1,81 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
 /* Works on Firefox */
 * {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(231, 231, 231) rgb(228, 228, 228);
-  }
-  
-  /* Works on Chrome, Edge, and Safari */
-  *::-webkit-scrollbar {
-    width: 5px;
-  }
-  
-*::-webkit-scrollbar-track {
-    background: rgb(231, 231, 231);
-  }
-  
-  *::-webkit-scrollbar-thumb {
-    background-color: rgb(210, 210, 210);
-    border-radius: 10px;
-    border: 1px solid rgb(210, 210, 210);
-  }
-  :host {
-    --text-color: #1da68f; /* Default values */
-    --text-hover-color: #ba0d0d7e; /* Default values */
-    --background-color: #fff; /* Default values */
-  }
-  
-  .text-color {
-    color: #1da68f;
-  }
-  .text-hover-color {
-    color: #ba0d0d7e;
-  }
-  .background-color
-  {
-    background-color: var(--background-color);
-  }
-table.dataTable, table.dataTable input{
-  font-size: .8rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(231, 231, 231) rgb(228, 228, 228);
 }
-  table.dataTable thead th,
-  table.dataTable thead td {
-    border-bottom: none;
-  }
-  
-  table.dataTable tfoot th,
-  table.dataTable tfoot td {
-    border-top: none;
-  }
-  tfoot {
-    display: table-header-group;
-  }
-  .dataTables_filter {
-    display: none;
-  }
-  .dataTables_length,
+
+/* Works on Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgb(231, 231, 231);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(210, 210, 210);
+  border-radius: 10px;
+  border: 1px solid rgb(210, 210, 210);
+}
+:host {
+  --text-color: #1da68f; /* Default values */
+  --text-hover-color: #ba0d0d7e; /* Default values */
+  --background-color: #fff; /* Default values */
+}
+
+.text-color {
+  color: #1da68f;
+}
+.text-hover-color {
+  color: #ba0d0d7e;
+}
+.background-color {
+  background-color: var(--background-color);
+}
+table.dataTable,
+table.dataTable input {
+  font-size: 0.8rem;
+}
+table.dataTable thead th,
+table.dataTable thead td {
+  border-bottom: none;
+}
+
+table.dataTable tfoot th,
+table.dataTable tfoot td {
+  border-top: none;
+}
+tfoot {
+  display: table-header-group;
+}
+.dataTables_filter {
+  display: none;
+}
+.dataTables_length,
 .dataTables_info {
   padding-left: 0%;
-  font-size: .75rem;
+  font-size: 0.75rem;
 }
-.dataTables_length>select{
+.dataTables_length > select {
   padding: 3rem;
- 
 }
-.dataTables_length select
-{
-  font-size: .75rem;
+.dataTables_length select {
+  font-size: 0.75rem;
   width: 50px !important;
   margin-bottom: 5px;
 }
-.dataTables_paginate a{
-  font-size: .75rem !important;
-
+.dataTables_paginate a {
+  font-size: 0.75rem !important;
+}
+.mat-mdc-form-field-infix
+{
+padding: 0%;
 }

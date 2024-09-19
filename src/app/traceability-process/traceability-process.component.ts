@@ -1,0 +1,179 @@
+import { Component, OnInit } from "@angular/core";
+import { UserService } from "../services/user.service";
+import { Observable } from "rxjs";
+import { map, startWith } from "rxjs/operators";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+@Component({
+  selector: "app-traceability-process",
+  templateUrl: "./traceability-process.component.html",
+  styleUrl: "./traceability-process.component.css",
+})
+export class TraceabilityProcessComponent implements OnInit {
+  selectedType = "manufacturer";
+  users: any[] = [];
+  filteredUsers!: Observable<any[]>;
+  showDropdown = false;
+  supplierForm: FormGroup = this.fb.group({
+    subcontractor: new FormControl("no"),
+    supplier: new FormControl(""),
+  });
+
+  constructor(private userService: UserService, private fb: FormBuilder) {}
+
+  ngOnInit() {
+    this.loadUsers();
+    this.filteredUsers = this.supplierForm.get("supplier")!.valueChanges.pipe(
+      startWith(""),
+      map((searchTerm) =>
+        searchTerm ? this.filterItems(searchTerm) : this.users.slice()
+      )
+    );
+  }
+
+  filterItems(searchTerm: any): any[] {
+    const term = searchTerm;
+    return this.users.filter(
+      (user) =>
+        user.firstName.toLowerCase().includes(term) ||
+        user.lastName.toLowerCase().includes(term)
+    );
+  }
+
+  hideDropdown(): void {
+    setTimeout(() => {
+      this.showDropdown = false;
+    }, 200); // Delay to ensure clicks register
+  }
+
+  loadUsers(): void {
+    this.userService.getUsers().subscribe(
+      (data: any) => {
+        this.users = data.filter((user: any) => user.roles === "Supplier");
+      },
+      (error: any) => {
+        console.error("Error fetching users", error);
+      }
+    );
+  }
+
+  displaySupplier(user: any): string {
+    return user ? `${user.firstName} ${user.lastName}` : "";
+  }
+
+  // json: any = { product: "ProductName", suppliers: [] };
+
+  json: any = {
+    product: "Tshirt",
+    suppliers: [
+      {
+        name: "Supplier 1",
+        type: "Manufacturer",
+        components: [
+          {
+            name: "Dying",
+            type: "Supplier",
+            process: "Dying",
+          },
+          {
+            name: "Fabric",
+            type: "Supplier",
+            process: "Fabric Supply",
+          },
+        ],
+      },
+      {
+        name: "Supplier 2",
+        type: "Manufacturer",
+        components: [
+          {
+            name: "Buttons",
+            type: "Supplier",
+            process: "Button Supply",
+          },
+          {
+            name: "Trader Supplier",
+            type: "Trader",
+            components: [
+              {
+                name: "Supplier 3",
+                type: "Manufacturer",
+                components: [
+                  {
+                    name: "Dying",
+                    type: "Supplier",
+                    process: "Dying",
+                  },
+                  {
+                    name: "Fabric",
+                    type: "Supplier",
+                    process: "Fabric Supply",
+                  },
+                ],
+              },
+              {
+                name: "Sub Contractor 1",
+                type: "Supplier Manufacturer",
+                components: [
+                  {
+                    name: "Collars",
+                    type: "Supplier",
+                    process: "Collar Supply",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        name: "Supplier 3",
+        type: "Manufacturer",
+        components: [
+          {
+            name: "Sub Contractor 2",
+            type: "Supplier Manufacturer",
+            process: [
+              {
+                name: "Zipper",
+                type: "Component",
+                process: "Zipper Supply",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  add() {
+    const selectedSupplier = this.supplierForm.get("supplier")!.value;
+
+    // If supplier is found, proceed to add the supplier to the JSON object
+    if (selectedSupplier) {
+      const supplierId = selectedSupplier.guid; // Assuming each user has an 'guid' field
+
+      // Clone the JSON object (to avoid direct mutation)
+      const updatedJson = { ...this.json };
+
+      // Push the supplier details to the suppliers array
+      updatedJson.suppliers.push({
+        name: this.displaySupplier(selectedSupplier),
+        supplierId: supplierId,
+        type: this.selectedType,
+      });
+
+      // Update the main JSON object
+      this.json = updatedJson;
+      this.resetAll();
+    } else {
+      console.error("Supplier not found!");
+      // Handle case where the supplier was not found, e.g., show an error message
+    }
+  }
+  displayJson() {
+    return JSON.stringify(this.json);
+  }
+  resetAll() {
+    this.supplierForm.reset();
+    this.selectedType = "manufacturer";
+  }
+}
