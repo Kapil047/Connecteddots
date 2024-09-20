@@ -8,7 +8,6 @@
         <div>
             {{displayJson()}}
 
-            <app-tree-node [data]="json.suppliers"></app-tree-node>
         </div>
         <div>
           <form [formGroup]="supplierForm">
@@ -126,6 +125,10 @@
             </div>
           </form>
         </div>
+      </div>
+      <div>
+        <app-tree-node [data]="json.suppliers"></app-tree-node>
+
       </div>
     </div>
   </div>

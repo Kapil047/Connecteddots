@@ -1,1 +1,33 @@
-<div #treeContainer></div>
+<div class="tree">
+  <ul>
+    <li *ngFor="let item of data">
+      <div class="element">
+        <div>
+          <a title="{{ item.name }}">
+            <div class="title">
+              <span class="font-bold text-base">{{ item.name }}</span>
+              <div class="font-medium text-indigo-300">{{ item.type }}</div>
+            </div>
+          </a>
+        </div>
+        <div>
+          <div class="tree">
+            <ul>
+              <li *ngFor="let component of item.components">
+                <div class="element">
+                  <a class="">{{ component.process }}</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="button">
+          <a title="Add Child" title="Add Child">Add</a
+          ><a title="Replace">Replace</a>
+          <a title="Details" target="_blank" title="Details">Details</a
+          ><a title="Remove">Remove</a>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
