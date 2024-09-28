@@ -1,5 +1,6 @@
-<div class="tree">
+<div class="tree w-max">
   <ul>
+
     <li *ngFor="let item of data">
       <div class="element">
         <div>
@@ -7,25 +8,96 @@
             <div class="title">
               <span class="font-bold text-base">{{ item.name }}</span>
               <div class="font-medium text-indigo-300">{{ item.type }}</div>
+              <a title="{{ item.process }}">
+                <div class="">
+                  <span class="text-small">{{ item.process }}</span>
+                </div>
+              </a>
             </div>
           </a>
         </div>
+
+        <!-- First level of components -->
         <div>
-          <div class="tree">
-            <ul>
-              <li *ngFor="let component of item.components">
-                <div class="element">
-                  <a class="">{{ component.process }}</a>
+          <ul *ngIf="item.components?.length">
+            <li *ngFor="let component1 of item.components">
+              <div class="element">
+                <div class="title">
+                  <span class="font-bold text-base">{{ component1.name }}</span>
+                  <div class="font-medium text-indigo-300">
+                    {{ component1.type }}
+                  </div>
+                  <a title="{{ component1.process }}">
+                    <div class="">
+                      <span class="text-small">{{ component1.process }}</span>
+                    </div>
+                  </a>
                 </div>
-              </li>
-            </ul>
-          </div>
+
+                <!-- Second level of components -->
+                <div>
+                  <ul *ngIf="component1.components?.length">
+                    <li *ngFor="let component2 of component1.components">
+                      <div class="element">
+                        <a title="{{ component2.process }}">
+                          <div class="">
+                            <span class="font-bold text-base">{{
+                              component2.name
+                            }}</span>
+                            <div class="font-medium text-indigo-300">
+                              {{ component2.type }}
+                            </div>
+                            <a title="{{ component2.process }}">
+                              <div class="">
+                                <span class="text-small">{{ component1.process }}</span>
+                              </div>
+                            </a>
+                            <!-- Third level of components -->
+                            <div>
+                              <ul *ngIf="component2.components?.length">
+                                <li
+                                  *ngFor="
+                                    let component3 of component2.components
+                                  "
+                                >
+                                  <div class="element">
+                                    <a title="{{ component3.process }}">
+                                      <div class="">
+                                        <span class="font-bold text-base">{{
+                                          component3.name
+                                        }}</span>
+                                        <div
+                                          class="font-medium text-indigo-300"
+                                        >
+                                          {{ component3.type }}
+                                        </div>
+                                        <a title="{{ component3.process }}">
+                                          <div class="">
+                                            <span class="text-small">{{ component3.process }}</span>
+                                          </div>
+                                        </a>
+                                      </div>
+                                    </a>
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
+
         <div class="button">
-          <a title="Add Child" title="Add Child">Add</a
-          ><a title="Replace">Replace</a>
-          <a title="Details" target="_blank" title="Details">Details</a
-          ><a title="Remove">Remove</a>
+          <!-- Buttons for operations can be uncommented as needed -->
+          <!-- <a (click)="addChild(item.id)" title="Add Child">Add</a>
+          <a (click)="replaceChild(item.id)" title="Replace">Replace</a>
+          <a (click)="removeItem(item.id)" title="Remove">Remove</a> -->
         </div>
       </div>
     </li>

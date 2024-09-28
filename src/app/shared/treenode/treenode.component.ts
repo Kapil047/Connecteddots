@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
-import * as d3 from 'd3';
+
 
 @Component({
   selector: 'app-tree-node',

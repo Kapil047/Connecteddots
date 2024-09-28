@@ -132,13 +132,7 @@ export class TraceabilityProcessComponent implements OnInit {
           {
             name: "Sub Contractor 2",
             type: "Supplier Manufacturer",
-            process: [
-              {
-                name: "Zipper",
-                type: "Component",
-                process: "Zipper Supply",
-              },
-            ],
+            process:  "Zipper",
           },
         ],
       },
