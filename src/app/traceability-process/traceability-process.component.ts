@@ -3,6 +3,8 @@ import { UserService } from "../services/user.service";
 import { Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { AddProcessComponent } from "../add-process/add-process.component";
 @Component({
   selector: "app-traceability-process",
   templateUrl: "./traceability-process.component.html",
@@ -18,7 +20,11 @@ export class TraceabilityProcessComponent implements OnInit {
     supplier: new FormControl(""),
   });
 
-  constructor(private userService: UserService, private fb: FormBuilder) {}
+  constructor(
+    private userService: UserService,
+    private fb: FormBuilder,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit() {
     this.loadUsers();
@@ -55,11 +61,12 @@ export class TraceabilityProcessComponent implements OnInit {
       }
     );
   }
-
+  addProcess(): void {
+    this.dialog.open(AddProcessComponent, { width: "600px", minHeight: "60vh" });
+  }
   displaySupplier(user: any): string {
     return user ? `${user.firstName} ${user.lastName}` : "";
   }
-
   // json: any = { product: "ProductName", suppliers: [] };
 
   json: any = {
@@ -132,7 +139,7 @@ export class TraceabilityProcessComponent implements OnInit {
           {
             name: "Sub Contractor 2",
             type: "Supplier Manufacturer",
-            process:  "Zipper",
+            process: "Zipper",
           },
         ],
       },
@@ -155,6 +162,7 @@ export class TraceabilityProcessComponent implements OnInit {
         type: this.selectedType,
       });
 
+      console.log(updatedJson);
       // Update the main JSON object
       this.json = updatedJson;
       this.resetAll();

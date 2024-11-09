@@ -1,5 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { AddProcessComponent } from '../../add-process/add-process.component';
+import { TracibilityService } from '../../services/tracibility.service';
+import { firstValueFrom } from 'rxjs';
 
 
 @Component({
@@ -19,12 +23,16 @@ export class TreenodeComponent {
   private svg: any;
   private treeLayout: any;
   private root: any;
+processes:any=[]
+  constructor(private dialog:MatDialog, private tracibilityService:TracibilityService) { }
 
-  constructor() { }
-
-  ngOnInit(): void {
+  async ngOnInit() {
     console.log(this.data);
-  }
+ 
 
+  }
+  addProcess(): void {
+    this.dialog.open(AddProcessComponent, {})
+  }
  
 }

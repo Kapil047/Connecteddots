@@ -1,0 +1,37 @@
+<div
+  class="p-5 pb-4 flex flex-wrap items-center justify-between sm:flex-nowrap"
+>
+  <h3 class="text-lg font-medium leading-6 text-gray-900">Process</h3>
+</div>
+<form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
+  <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+    <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+      <div>
+        <h3 class="text-lg font-medium leading-6 text-gray-900"></h3>
+      </div>
+      <div class="space-y-2 sm:space-y-2">
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="process"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Process</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <select
+              name="process"
+              id="process"
+              formControlName="process"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            >
+              <option *ngFor="let item of processes" value="item.id">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

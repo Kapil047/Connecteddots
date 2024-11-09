@@ -6,7 +6,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import Swal from 'sweetalert2';
 import { ActivatedRoute, Router } from '@angular/router';
 import { removespecialcharacters } from '../../utils';
-import { TopicService } from '../../service/topic.service';
+import { TopicService } from '../../services/topic.service';
 import { ITopicRequest } from '../../models/topic.model';
 import { ServiceService } from "../../services/service.service";
 import { HttpClient } from '@angular/common/http';

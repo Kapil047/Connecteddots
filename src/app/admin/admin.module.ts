@@ -50,6 +50,7 @@ import { TraceabilityProcessComponent } from "../traceability-process/traceabili
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { TreenodeComponent } from "../shared/treenode/treenode.component";
+import { AddProcessComponent } from "../add-process/add-process.component";
 
 const routes: Routes = [
   {
@@ -314,6 +315,7 @@ const quillmodules = {
     SubmissionsComponent,
     AssignRoleComponent,
     TraceabilityProcessComponent,
+    AddProcessComponent
   ],
   imports: [
     CommonModule,
