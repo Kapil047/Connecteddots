@@ -12,7 +12,9 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 export class AddProcessComponent {
   processes:any=[]
   valuesForm:FormGroup = this.fb.group({
+    name: new FormControl(""),
     process: new FormControl(""),
+    type: new FormControl("manufacturer"),
   })
   constructor(private tracibilityService:TracibilityService,
     private fb:FormBuilder,

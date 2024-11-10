@@ -9,8 +9,11 @@
               <span class="font-bold text-base">{{ item.name }}</span>
               <div class="font-medium text-indigo-300">{{ item.type }}</div>
               <a title="{{ item.process }}">
-                <div class="">
+                <div class="mb-2">
                   <span class="text-small">{{ item.process }}</span>
+                </div>
+                <div>
+                  <a (click)="addProcess()" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Process</a>
                 </div>
               </a>
             </div>
@@ -26,11 +29,12 @@
                   <span class="font-bold text-base">{{ component1.name }}</span>
                   <div class="font-medium text-indigo-300">
                     {{ component1.type }}
-                  </div>
+                  </div> 
                   <a title="{{ component1.process }}">
                     <div class="">
                       <span class="text-small">{{ component1.process }}</span>
                     </div>
+                 
                   </a>
                 </div>
 
@@ -51,6 +55,7 @@
                               <div class="">
                                 <span class="text-small">{{ component1.process }}</span>
                               </div>
+                            
                             </a>
                             <!-- Third level of components -->
                             <div>
@@ -75,6 +80,7 @@
                                           <div class="">
                                             <span class="text-small">{{ component3.process }}</span>
                                           </div>
+                                        
                                         </a>
                                       </div>
                                     </a>
@@ -94,7 +100,7 @@
         </div>
 
         <div>
-          <a (click)="addProcess()" title="Add Process" class="bg-gray-100 border border-gray-300 w-100 text-xs rounded-md" >Add Process</a>
+          <!-- <a (click)="addProcess()" title="Add Process" class="bg-gray-100 border border-gray-300 w-100 text-xs rounded-md" >Add Process</a> -->
           <!-- Buttons for operations can be uncommented as needed -->
           <!-- <a (click)="addChild(item.id)" title="Add Child">Add</a>
           <a (click)="replaceChild(item.id)" title="Replace">Replace</a>

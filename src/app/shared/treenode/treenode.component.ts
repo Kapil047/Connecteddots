@@ -24,15 +24,17 @@ export class TreenodeComponent {
   private treeLayout: any;
   private root: any;
 processes:any=[]
-  constructor(private dialog:MatDialog, private tracibilityService:TracibilityService) { }
+  constructor(private dialog:MatDialog) { }
 
   async ngOnInit() {
     console.log(this.data);
- 
-
   }
   addProcess(): void {
-    this.dialog.open(AddProcessComponent, {})
+    this.dialog.open(AddProcessComponent, {
+      hasBackdrop: true,
+      width: "600px",
+      maxHeight: "60vh",
+    });
   }
  
 }

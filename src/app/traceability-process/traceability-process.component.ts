@@ -61,9 +61,7 @@ export class TraceabilityProcessComponent implements OnInit {
       }
     );
   }
-  addProcess(): void {
-    this.dialog.open(AddProcessComponent, { width: "600px", minHeight: "60vh" });
-  }
+
   displaySupplier(user: any): string {
     return user ? `${user.firstName} ${user.lastName}` : "";
   }

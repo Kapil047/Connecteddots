@@ -16,10 +16,10 @@
 }
 
 /*TREE*/
-* {
+/* * {
   margin: 0;
   padding: 0;
-}
+} */
 
 .tree ul {
   padding-top: 20px;
@@ -177,6 +177,7 @@ right connector from last child*/
 
 .element a {
   color: #808080;
+  cursor: pointer;
 }
 
 .element .button {

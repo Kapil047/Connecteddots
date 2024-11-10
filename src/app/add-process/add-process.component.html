@@ -1,15 +1,32 @@
 <div
-  class="p-5 pb-4 flex flex-wrap items-center justify-between sm:flex-nowrap"
+  class="pt-5 px-5 flex flex-wrap items-center justify-between sm:flex-nowrap mat-dialog-container"
 >
-  <h3 class="text-lg font-medium leading-6 text-gray-900">Process</h3>
+  <h3 class="text-lg font-medium leading-6 text-gray-900">Add Process</h3>
 </div>
-<form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
+<form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200 p-5">
   <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
     <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
       <div>
         <h3 class="text-lg font-medium leading-6 text-gray-900"></h3>
       </div>
       <div class="space-y-2 sm:space-y-2">
+        <div
+        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+      >
+        <label
+          for="name"
+          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+          >Name</label
+        >
+        <div class="mt-1 sm:col-span-2 sm:mt-0">
+          <input
+          type="text"
+          placeholder="Name"
+          formControlName="name"
+          class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+        />
+        </div>
+      </div>
         <div
           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
         >
@@ -23,7 +40,7 @@
               name="process"
               id="process"
               formControlName="process"
-              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
             >
               <option *ngFor="let item of processes" value="item.id">
                 {{ item.name }}
@@ -31,6 +48,48 @@
             </select>
           </div>
         </div>
+        <div
+        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+      >
+        <label
+          for="type"
+          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+          >Type</label
+        >
+        <div class="mt-1 sm:col-span-2 sm:mt-0">
+          <select
+            name="type"
+            id="process"
+            formControlName="type"
+            class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          >
+            <option value="supplier">
+              Supplier
+            </option>
+            <option value="manufacturer">
+              Manufaturer
+            </option>
+            <option value="trader">
+              Trader
+            </option>
+          </select>
+        </div>
+      </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+        type="button"
+        class="py-2 bg-indigo-600 text-white px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
+      >
+        Add Process
+      </button>
+        <button
+        type="button"
+        mat-dialog-close=""
+        class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-gray-200  transition-colors duration-200 ease-in-out"
+      >
+        Cancel
+      </button>
       </div>
     </div>
   </div>
