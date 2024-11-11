@@ -47,6 +47,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { TreenodeComponent } from "../shared/treenode/treenode.component";
 import { AddProcessComponent } from "../add-process/add-process.component";
+import { FileUploaderComponent } from "../shared/file-uploader/file-uploader.component";
 
 const routes: Routes = [
   {
@@ -278,7 +279,8 @@ const quillmodules = {
     SubmissionsComponent,
     AssignRoleComponent,
     TraceabilityProcessComponent,
-    AddProcessComponent
+    AddProcessComponent,
+    FileUploaderComponent
   ],
   imports: [
     CommonModule,

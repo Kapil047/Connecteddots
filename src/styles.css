@@ -79,3 +79,7 @@ tfoot {
 {
 padding: 0%;
 }
+
+.mat-dialog-container {
+  border-radius: 0 !important; /* Removes the rounded corners */
+}

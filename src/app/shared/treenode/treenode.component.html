@@ -12,9 +12,10 @@
                 <div class="mb-2">
                   <span class="text-small">{{ item.process }}</span>
                 </div>
-                <div>
-                  <a (click)="addProcess(item)" *ngIf="!item.subContractor" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Process</a>
-                  <a (click)="addSupplier(item)" *ngIf="item.subContractor" title="Add Supplier" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Supplier</a>
+                <div class="grid grid-cols-2 gap-1">
+                  <a (click)="addProcess(item)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ item.subContractor? 'Supplier':'Process'}}</a>
+                
+                  <a (click)="upload(item)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Upload</a>
                 </div>
               </a>
             </div>
@@ -32,10 +33,12 @@
                     {{ component1.type }}
                   </div> 
                   <a title="{{ component1.process }}">
-                    <div class="">
+                    <div class="mb-2">
                       <span class="text-small">{{ component1.process }}</span>
                     </div>
-                 
+                    <div>
+                      <a (click)="addProcess(component1)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component1.subContractor? 'Supplier':'Process'}}</a>
+                    </div>
                   </a>
                 </div>
 
@@ -53,10 +56,12 @@
                               {{ component2.type }}
                             </div>
                             <a title="{{ component2.process }}">
-                              <div class="">
-                                <span class="text-small">{{ component1.process }}</span>
+                              <div class="mb-2">
+                                <span class="text-small">{{ component2.process }}</span>
                               </div>
-                            
+                              <div>
+                                <a (click)="addProcess(component2)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component2.subContractor? 'Supplier':'Process'}}</a>
+                              </div>
                             </a>
                             <!-- Third level of components -->
                             <div>
@@ -78,10 +83,12 @@
                                           {{ component3.type }}
                                         </div>
                                         <a title="{{ component3.process }}">
-                                          <div class="">
+                                          <div class="mb-2">
                                             <span class="text-small">{{ component3.process }}</span>
                                           </div>
-                                        
+                                          <div>
+                                            <a (click)="addProcess(component3)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component3.subContractor? 'Supplier':'Process'}}</a>
+                                          </div>
                                         </a>
                                       </div>
                                     </a>
