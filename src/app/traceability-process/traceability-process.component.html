@@ -26,29 +26,27 @@
               >
                 Supplier name
               </label>
-              <mat-form-field
-                class="block w-full p-0 max-w-lg rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                appearance="outline"
-              >
+              <mat-form-field appearance="outline" class="w-full max-w-lg">
                 <input
                   type="text"
-                  placeholder="Search suppliers..."
                   matInput
+                  placeholder="Search suppliers..."
                   [matAutocomplete]="auto"
                   formControlName="supplier"
+                  class="block w-full rounded-lg border border-gray-300 shadow-sm px-4 py-2 focus:outline-none focus:border-indigo-500 focus:ring-indigo-500"
                 />
-                <mat-autocomplete
-                  #auto="matAutocomplete"
-                  [displayWith]="displaySupplier"
-                >
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySupplier">
                   <mat-option
                     *ngFor="let user of filteredUsers | async"
                     [value]="user"
+                    class="px-3 py-2 text-gray-700 hover:bg-gray-100"
                   >
                     {{ user.firstName }} {{ user.lastName }}
                   </mat-option>
                 </mat-autocomplete>
               </mat-form-field>
+              
+            
             </div>
             <div class="pt-4">
               <label

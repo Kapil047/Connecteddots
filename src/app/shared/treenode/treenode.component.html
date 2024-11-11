@@ -13,7 +13,8 @@
                   <span class="text-small">{{ item.process }}</span>
                 </div>
                 <div>
-                  <a (click)="addProcess()" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Process</a>
+                  <a (click)="addProcess(item)" *ngIf="!item.subContractor" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Process</a>
+                  <a (click)="addSupplier(item)" *ngIf="item.subContractor" title="Add Supplier" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add Supplier</a>
                 </div>
               </a>
             </div>

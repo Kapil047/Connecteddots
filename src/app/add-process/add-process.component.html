@@ -10,23 +10,40 @@
         <h3 class="text-lg font-medium leading-6 text-gray-900"></h3>
       </div>
       <div class="space-y-2 sm:space-y-2">
-        <div
-        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
-      >
-        <label
-          for="name"
-          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
-          >Name</label
+        <div *ngIf="data.subContractor"
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
         >
-        <div class="mt-1 sm:col-span-2 sm:mt-0">
-          <input
-          type="text"
-          placeholder="Name"
-          formControlName="name"
-          class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-        />
+          <label
+            for="supplier"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Supplier</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              placeholder="Supplier"
+              formControlName="supplier"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            />
+          </div>
         </div>
-      </div>
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="name"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Name</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              placeholder="Name"
+              formControlName="name"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            />
+          </div>
+        </div>
         <div
           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
         >
@@ -49,47 +66,42 @@
           </div>
         </div>
         <div
-        class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
-      >
-        <label
-          for="type"
-          class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
-          >Type</label
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
         >
-        <div class="mt-1 sm:col-span-2 sm:mt-0">
-          <select
-            name="type"
-            id="process"
-            formControlName="type"
-            class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          <label
+            for="type"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Type</label
           >
-            <option value="supplier">
-              Supplier
-            </option>
-            <option value="manufacturer">
-              Manufaturer
-            </option>
-            <option value="trader">
-              Trader
-            </option>
-          </select>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <select
+              name="type"
+              id="process"
+              formControlName="type"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            >
+              <option value="supplier">Supplier</option>
+              <option value="manufacturer">Manufaturer</option>
+              <option value="trader">Trader</option>
+            </select>
+          </div>
         </div>
-      </div>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <button
-        type="button"
-        class="py-2 bg-indigo-600 text-white px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
-      >
-        Add Process
-      </button>
+          type="button"
+          (click)="saveProcess()"
+          class="py-2 bg-indigo-600 text-white px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
+        >
+          Add Process
+        </button>
         <button
-        type="button"
-        mat-dialog-close=""
-        class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-gray-200  transition-colors duration-200 ease-in-out"
-      >
-        Cancel
-      </button>
+          type="button"
+          mat-dialog-close=""
+          class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-gray-200 transition-colors duration-200 ease-in-out"
+        >
+          Cancel
+        </button>
       </div>
     </div>
   </div>

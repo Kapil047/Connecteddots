@@ -65,84 +65,99 @@ export class TraceabilityProcessComponent implements OnInit {
   displaySupplier(user: any): string {
     return user ? `${user.firstName} ${user.lastName}` : "";
   }
-  // json: any = { product: "ProductName", suppliers: [] };
+  json: any = { product: "ProductName", suppliers: [] };
 
-  json: any = {
-    product: "Tshirt",
-    suppliers: [
-      {
-        name: "Supplier 1",
-        type: "Manufacturer",
-        components: [
-          {
-            name: "Dying",
-            type: "Supplier",
-            process: "Dying",
-          },
-          {
-            name: "Fabric",
-            type: "Supplier",
-            process: "Fabric Supply",
-          },
-        ],
-      },
-      {
-        name: "Supplier 2",
-        type: "Manufacturer",
-        components: [
-          {
-            name: "Buttons",
-            type: "Supplier",
-            process: "Button Supply",
-          },
-          {
-            name: "Trader Supplier",
-            type: "Trader",
-            components: [
-              {
-                name: "Supplier 3",
-                type: "Manufacturer",
-                components: [
-                  {
-                    name: "Dying",
-                    type: "Supplier",
-                    process: "Dying",
-                  },
-                  {
-                    name: "Fabric",
-                    type: "Supplier",
-                    process: "Fabric Supply",
-                  },
-                ],
-              },
-              {
-                name: "Sub Contractor 1",
-                type: "Supplier Manufacturer",
-                components: [
-                  {
-                    name: "Collars",
-                    type: "Supplier",
-                    process: "Collar Supply",
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        name: "Supplier 3",
-        type: "Manufacturer",
-        components: [
-          {
-            name: "Sub Contractor 2",
-            type: "Supplier Manufacturer",
-            process: "Zipper",
-          },
-        ],
-      },
-    ],
-  };
+  // json: any = {
+  //   product: "Tshirt",
+   
+  //   suppliers: [
+  //     {
+  //       name: "Supplier 1",
+  //       type: "Manufacturer",
+  //       id: "1-1",
+  //       components: [
+  //         {
+  //           name: "Dying",
+  //           type: "Supplier",
+  //           process: "Dying",
+  //           id: "1-1-1",
+  //         },
+  //         {
+  //           name: "Fabric",
+  //           type: "Supplier",
+  //           process: "Fabric Supply",
+  //           id: "1-1-2",
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       name: "Supplier 2",
+  //       type: "Manufacturer",
+  //       id: "1-2",
+  //       components: [
+  //         {
+  //           name: "Buttons",
+  //           type: "Supplier",
+  //           process: "Button Supply",
+  //           id: "1-2-1",
+  //         },
+  //         {
+  //           name: "Trader Supplier",
+  //           type: "Trader",
+  //           id: "1-2-2",
+  //           components: [
+  //             {
+  //               name: "Supplier 3",
+  //               type: "Manufacturer",
+  //               id: "1-2-2-1",
+  //               components: [
+  //                 {
+  //                   name: "Dying",
+  //                   type: "Supplier",
+  //                   process: "Dying",
+  //                   id: "1-2-2-1-1",
+  //                 },
+  //                 {
+  //                   name: "Fabric",
+  //                   type: "Supplier",
+  //                   process: "Fabric Supply",
+  //                   id: "1-2-2-1-2",
+  //                 },
+  //               ],
+  //             },
+  //             {
+  //               name: "Sub Contractor 1",
+  //               type: "Supplier Manufacturer",
+  //               id: "1-2-2-2",
+  //               components: [
+  //                 {
+  //                   name: "Collars",
+  //                   type: "Supplier",
+  //                   process: "Collar Supply",
+  //                   id: "1-2-2-2-1",
+  //                 },
+  //               ],
+  //             },
+  //           ],
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       name: "Supplier 3",
+  //       type: "Manufacturer",
+  //       id: "1-3",
+  //       components: [
+  //         {
+  //           name: "Sub Contractor 2",
+  //           type: "Supplier Manufacturer",
+  //           process: "Zipper",
+  //           id: "1-3-1",
+  //         },
+  //       ],
+  //     },
+  //   ],
+  // };
+
   add() {
     const selectedSupplier = this.supplierForm.get("supplier")!.value;
 
@@ -154,18 +169,21 @@ export class TraceabilityProcessComponent implements OnInit {
       const updatedJson = { ...this.json };
 
       // Push the supplier details to the suppliers array
+      let count = this.json.suppliers.length;
       updatedJson.suppliers.push({
+        id:count+1,
         name: this.displaySupplier(selectedSupplier),
         supplierId: supplierId,
         type: this.selectedType,
+        subContractor: this.supplierForm.controls['subcontractor'].value=="no"?false:true,
       });
 
-      console.log(updatedJson);
       // Update the main JSON object
       this.json = updatedJson;
+      console.log("json", this.json);
       this.resetAll();
     } else {
-      console.error("Supplier not found!");
+      alert("Supplier not found!");
       // Handle case where the supplier was not found, e.g., show an error message
     }
   }

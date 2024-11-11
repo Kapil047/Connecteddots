@@ -21,20 +21,16 @@ import { UploadUsingLinkComponent } from "../dialog/upload-using-link/upload-usi
 import { QuillModule } from "ngx-quill";
 import { ProductCategoryComponent } from "./product-category/product-category.component";
 import { ProductComponent } from "./product/product.component";
-import { PropertiesComponent } from "./properties/properties.component";
 import { PropertyPostComponent } from "./property-post/property-post.component";
-import { LeadsComponent } from "./leads/leads.component";
 import { AllSettingsComponent } from "./all-settings/all-settings.component";
 import { FormsComponent } from "./forms/forms.component";
 import { QuestionsComponent } from "./questions/questions.component";
 import { AddOptionsComponent } from "../dialog/add-options/add-options.component";
 import { ViewQuestionsComponent } from "./view-questions/view-questions.component";
 import { CountriesComponent } from "./countries/countries.component";
-import { LeadStatusComponent } from "./lead-status/lead-status.component";
 import { StateComponent } from "./state/state.component";
 import { ProductSearchComponent } from "../dialog/product-search/product-search.component";
 import { CategoryComponent } from "./category/category.component";
-import { AddPropertyComponent } from "../add-property/add-property.component";
 import { MatDialogModule } from "@angular/material/dialog";
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatOptionModule } from '@angular/material/core';
@@ -205,36 +201,7 @@ const routes: Routes = [
     component: CountriesComponent,
     title: "Countries",
   },
-  {
-    path: "leadstatus/:action",
-    component: LeadStatusComponent,
-    title: "Lead Status",
-  },
-  {
-    path: "leadstatus/:action/:id",
-    component: LeadStatusComponent,
-    title: "Lead Status",
-  },
-  {
-    path: "properties/:action",
-    component: PropertiesComponent,
-    title: "properties",
-  },
-  {
-    path: "properties/:action/:id",
-    component: PropertiesComponent,
-    title: "properties",
-  },
-  {
-    path: "leads/:action/:id",
-    component: LeadsComponent,
-    title: "Leads",
-  },
-  {
-    path: "leads/:action",
-    component: LeadsComponent,
-    title: "Leads",
-  },
+  
   {
     path: "submissions/:id",
     component: SubmissionsComponent,
@@ -294,10 +261,8 @@ const quillmodules = {
     CustomersComponent,
     PagesinrolesComponent,
     UploadUsingLinkComponent,
-    LeadsComponent,
     ProductCategoryComponent,
     ProductComponent,
-    PropertiesComponent,
     PropertyPostComponent,
     AllSettingsComponent,
     FormsComponent,
@@ -305,11 +270,9 @@ const quillmodules = {
     AddOptionsComponent,
     ViewQuestionsComponent,
     CountriesComponent,
-    LeadStatusComponent,
     StateComponent,
     ProductSearchComponent,
     CategoryComponent,
-    AddPropertyComponent,
     AddCustomerComponent,
     ViewcitiesComponent,
     SubmissionsComponent,
