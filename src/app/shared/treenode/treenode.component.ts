@@ -14,16 +14,8 @@ import { FileUploaderComponent } from "../file-uploader/file-uploader.component"
   styleUrl: "./treenode.component.css",
 })
 export class TreenodeComponent {
-  @ViewChild("treeContainer", { static: true })
-  private chartContainer!: ElementRef;
   @Input() data: any; // Input for hierarchical data
 
-  private margin = { top: 20, right: 120, bottom: 20, left: 120 };
-  private width = 960 - this.margin.right - this.margin.left;
-  private height = 600 - this.margin.top - this.margin.bottom;
-  private svg: any;
-  private treeLayout: any;
-  private root: any;
   processes: any = [];
   json: any;
   constructor(private dialog: MatDialog) {}
@@ -63,9 +55,15 @@ export class TreenodeComponent {
       maxHeight: "60vh",
     });
     dialog.afterClosed().subscribe((response: any) => {
-      console.log(response);
-      if (response.type) {
+      if (response.length>0) {
+        if(!data.files || data.files?.length== 0)
+          data.files=[]
+        data.files.push(...response)
+
       }
     })
+  }
+  removeFile(data:any,file: File) {
+    data.files = data.files.filter((f: any) => f !== file);
   }
 }

@@ -120,7 +120,7 @@
                   class="relative whitespace-nowrap border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
                 >
                   <button
-                    (click)="showForm = true"
+                    (click)="edit(item.id)"
                     type="button"
                     class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
                   >
@@ -160,130 +160,9 @@
             </p>
           </div>
 
-          <div class="space-y-8 sm:space-y-4 divide-y divide-gray-300">
-            <h1 class="text-xl font-semibold text-gray-900">
-              Enter your textile details
-            </h1>
-
-            <div class="pt-4">
-              <div class="flex items-center space-x-3">
-                <input
-                  type="checkbox"
-                  id="productNotApplicable"
-                  formControlName="productNotApplicable"
-                  class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                />
-                <label
-                  for="productNotApplicable"
-                  class="block text-base text-gray-800"
-                >
-                  Product not applicable
-                </label>
-              </div>
-            </div>
-
-            <div class="pt-4">
-              <label
-                for="supplierName"
-                class="block text-base font-medium text-gray-800"
-              >
-                Supplier name
-              </label>
-              <input
-                type="text"
-                id="supplierName"
-                formControlName="supplierName"
-                autocomplete="off"
-                placeholder="Search supplier"
-                class="block w-full max-w-lg rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base p-3"
-              />
-            </div>
-
-            <div class="pt-4">
-              <label
-                for="supplierType"
-                class="block text-base font-medium text-gray-800"
-              >
-                Supplier type
-              </label>
-              <div class="flex items-center space-x-5 mt-2">
-                <button
-                  type="button"
-                  [ngClass]="{
-                    'bg-indigo-600 text-white':
-                      selectedType === 'manufacturers',
-                    'bg-gray-200 text-gray-900':
-                      selectedType !== 'manufacturers'
-                  }"
-                  (click)="selectType('manufacturers')"
-                  class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
-                >
-                  Manufacturers
-                </button>
-                <button
-                  type="button"
-                  [ngClass]="{
-                    'bg-indigo-600 text-white': selectedType === 'trader',
-                    'bg-gray-200 text-gray-900': selectedType !== 'trader'
-                  }"
-                  (click)="selectType('trader')"
-                  class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
-                >
-                  Trader/Agent
-                </button>
-                <input
-                  type="text"
-                  id="searchSupplier"
-                  formControlName="searchSupplier"
-                  placeholder="Search supplier"
-                  class="ml-4 block w-full max-w-xs rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base p-3"
-                />
-              </div>
-            </div>
-
-            <div class="pt-4">
-              <label class="block text-base font-medium text-gray-800">
-                Do you work with subcontractors?
-              </label>
-              <div class="ml-6 flex items-center space-x-4">
-                <input
-                  type="radio"
-                  id="subcontractorsYes"
-                  formControlName="subcontractors"
-                  value="yes"
-                  class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500"
-                />
-                <label for="subcontractorsYes" class="text-base text-gray-800"
-                  >Yes</label
-                >
-                <input
-                  type="radio"
-                  id="subcontractorsNo"
-                  formControlName="subcontractors"
-                  value="no"
-                  class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500"
-                />
-                <label for="subcontractorsNo" class="text-base text-gray-800"
-                  >No</label
-                >
-              </div>
-            </div>
-          </div>
-
+          
           <div class="space-y-6 sm:space-y-2 mt-8">
-            <h4 class="text-lg font-medium text-gray-900">
-              Manufacturing process
-            </h4>
-
-            <div class="flex justify-end mt-6">
-              <button
-                type="button"
-                class="bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition-colors ease-in-out"
-                (click)="addProcess()"
-              >
-                Add Process
-              </button>
-            </div>
+            
 
             <div
               *ngFor="let process of manufacturingProcesses; let i = index"

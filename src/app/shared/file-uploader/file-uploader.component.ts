@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, EventEmitter, Output } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { ServiceService } from "../../services/service.service";
 import { HttpEventType } from "@angular/common/http";
@@ -11,9 +11,13 @@ import Swal from "sweetalert2";
   styleUrl: "./file-uploader.component.css",
 })
 export class FileUploaderComponent {
-  constructor(private dialogref: MatDialogRef<FileUploaderComponent>, private services:ServiceService) {}
+  constructor(
+    private dialogref: MatDialogRef<FileUploaderComponent>,
+    private services: ServiceService
+  ) {}
   selectedFiles: any = [];
   isDragging: boolean = false;
+  @Output() public onUploadFinished = new EventEmitter();
 
   onDragOver(event: DragEvent) {
     event.preventDefault();
@@ -44,43 +48,41 @@ export class FileUploaderComponent {
   }
 
   addFiles(files: File[]) {
-    for (let file of files) {
-      if (!this.selectedFiles.find((f:any) => f.name === file.name)) {
-        this.selectedFiles.push(file);
-      }
-    }
+    this.uploadFile(files);
   }
 
   removeFile(file: File) {
-    this.selectedFiles = this.selectedFiles.filter((f:any) => f !== file);
+    this.selectedFiles = this.selectedFiles.filter((f: any) => f !== file);
   }
   saveProcess() {
     this.dialogref.close(this.selectedFiles);
   }
-progress:any=0
-  public uploadFile = (files: any, type: string) => {
+  progress: any = 0;
+  public uploadFile = (files: any) => {
     if (files.length === 0) {
       return;
     }
 
     let fileToUpload = <File>files[0];
     const formData = new FormData();
-    formData.append('file', fileToUpload, fileToUpload.name);
+    formData.append("file", fileToUpload, fileToUpload.name);
 
-    var reader = new FileReader();
-    reader.readAsDataURL(fileToUpload)
-    reader.onload = () => {
-      this.selectedFiles.push( reader.result)
+    // var reader = new FileReader();
+    // reader.readAsDataURL(fileToUpload)
+    // reader.onload = () => {
+    //   this.selectedFiles.push( reader.result)
 
-    }
-
+    // }
+ 
     this.services.UploadBlobFile(formData).subscribe(
       (event: any) => {
+        // debugger
         if (event.type === HttpEventType.UploadProgress) {
           this.progress = Math.round((100 * event.loaded) / event.total);
         } else if (event.type === HttpEventType.Response) {
-          let image = event.body;
-
+          var image = event.body;
+          this.selectedFiles.push(image);
+          this.onUploadFinished.emit(event.body);
         }
       },
       (error) => {

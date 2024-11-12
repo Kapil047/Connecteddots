@@ -139,6 +139,16 @@ export const ROUTES: RouteInfo[] = [
     modes: ["lite", "full", "whitelabel"],
   },
   {
+    path: "/po/list",
+    title: "Purchase Order",
+    pageName: "Purchase Order",
+    type: "sub",
+    icontype: "ni-hat-3 text-primary",
+    isCollapsed: true,
+    roles: ["Rep", "Administrator", "SuperAdmin"],
+    modes: ["lite", "full", "whitelabel"],
+  },
+  {
     path: " ",
     title: "Settings",
     type: "sub",

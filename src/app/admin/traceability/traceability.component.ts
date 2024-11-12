@@ -15,7 +15,7 @@ export class TraceabilityComponent {
   showNewSupplierForm: any;
   isCreatingNewSupplier: any;
   newSupplier: any;
-  showForm = false;
+  showForm = true;
   errors: string[] = [];
   selectedId = undefined;
   manufacturingProcesses: any[] = [];

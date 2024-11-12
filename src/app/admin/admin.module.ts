@@ -48,6 +48,8 @@ import { MatInputModule } from "@angular/material/input";
 import { TreenodeComponent } from "../shared/treenode/treenode.component";
 import { AddProcessComponent } from "../add-process/add-process.component";
 import { FileUploaderComponent } from "../shared/file-uploader/file-uploader.component";
+import { PurchaseOrderComponent } from "../purchase-order/purchase-order.component";
+import { AddPurchaseOrderComponent } from "../add-purchase-order/add-purchase-order.component";
 
 const routes: Routes = [
   {
@@ -223,11 +225,16 @@ const routes: Routes = [
     component: AssignRoleComponent,
     title: "Assign Roles",
   },
-  // {
-  //   path: "view/:action/:id",
-  //   component: ViewQuestionsComponent,
-  //   title: "Quiz",
-  // },
+  {
+    path: "po/:action/:id",
+    component: PurchaseOrderComponent,
+    title: "Purchase Order",
+  },
+  {
+    path: "po/:action",
+    component: PurchaseOrderComponent,
+    title: "Purchase Order",
+  },
 ];
 
 const quillmodules = {
@@ -280,7 +287,8 @@ const quillmodules = {
     AssignRoleComponent,
     TraceabilityProcessComponent,
     AddProcessComponent,
-    FileUploaderComponent
+    FileUploaderComponent,
+    PurchaseOrderComponent
   ],
   imports: [
     CommonModule,
@@ -302,7 +310,8 @@ const quillmodules = {
         },
     }),
     DataTablesModule,
-    TreenodeComponent
+    TreenodeComponent,
+    AddPurchaseOrderComponent
 ],
   exports: [],
 })
