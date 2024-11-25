@@ -9,23 +9,23 @@
   <div class="sm:flex sm:items-center" *ngIf="!showForm">
     <div class="sm:flex-auto">
       <h2 class="text-3xl font-bold tracking-tight text- gray-900 sm:text-4xl">
-        s
+        Orders
       </h2>
       <p class="mt-2 text-lg leading-8 text-gray-600">
-        A list of all the s.
+        A list of all the Orders.
       </p>
     </div>
     <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
       <button
         type="button"
-        (click)="add()"
+        (click)="this.showForm=true"
         class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
       >
         Add
       </button>
     </div>
   </div>
-  
+
   <div class="mt-8 flex flex-col" *ngIf="!showForm">
     <div class="overflow-x-auto my-2 lg:mx-0">
       <div class="inline-block min-w-full py-2 align-middle">
@@ -33,24 +33,27 @@
           <table datatable [dtOptions]="dtOptions" class="row-border hover">
             <tfoot>
               <tr>
-                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm" type="text" placeholder="Search" name="search-name"/></th>
-                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-email"/></th>
-                <th><input class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"  type="text" placeholder="Search" name="search-active"/></th>
-                <th></th>
-                
+                <th *ngFor="let column of dtOptions.columns">
+                  <input
+                    class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                    type="text"
+                    placeholder="Search"
+                    name="search-name"
+                  />
+                </th>
               </tr>
             </tfoot>
-          </table>          
+          </table>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="mt-0 flex flex-col" *ngIf="showForm">
-    <!-- <app-add-purchase-order
-    (closeChange)="onCloseFromChild($event)" [close]="showForm"
-      [selectedId]="selectedId"
-      [action]="action"
-    ></app-add-purchase-order> -->
-  </div>
+<div class="mt-0 flex flex-col" *ngIf="showForm">
+  <app-add-purchase-order
+    (closeChange)="onCloseFromChild($event)"
+    [close]="showForm"
+    [selectedId]="selectedId"
+  ></app-add-purchase-order>
+</div>
 </div>

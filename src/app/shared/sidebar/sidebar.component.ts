@@ -223,7 +223,7 @@ export class SidebarComponent {
         {
           id: 9,
           title: "Purchase Order",
-          path: "/po/list",
+          path: "/po",
           display: false,
           pageName: "purchase-order",
           icon: this.sanitizer.bypassSecurityTrustHtml(

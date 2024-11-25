@@ -19,13 +19,13 @@ export class ServiceService {
   backgroundColor: string = "";
   mode: string = "";
 
-  constructor(private http: HttpClient, private apiService:ApiService) {
+  constructor(private http: HttpClient, private apiService: ApiService) {
     this.initialize();
   }
   private async initialize() {
     try {
       this.APIUrl = await this.determineAPIUrl();
-      
+
       const key = "info"; // Replace with your actual key
       const data: any = await this.loadKey(key);
       if (data) {
@@ -38,18 +38,8 @@ export class ServiceService {
   }
   private async determineAPIUrl(): Promise<string> {
     // Example configuration mapping based on hostname
-    const hostname = window.location.hostname;
     let apiUrl: string;
-
-    // Fetch the configuration JSON (assuming you have a method in ApiService to do this)
-    // const config = await this.apiService.getConfiguration();
-    
-    // if (config && config[hostname]) {
-    //   apiUrl = config[hostname];
-    // } else {
-      apiUrl = environment.coreAppURL; // Fallback to default
-    // }
-
+    apiUrl = environment.coreAppURL; // Fallback to default
     return apiUrl;
   }
 

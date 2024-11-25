@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import Swal from "sweetalert2";
 import { ServiceService } from "../../services/service.service";
 import { SettingsService } from "../../services/settings.service";
+import { OrderService } from "../../services/order.service";
+import { firstValueFrom } from "rxjs";
 
 @Component({
   selector: "app-traceability",
@@ -37,7 +39,8 @@ export class TraceabilityComponent {
     private route: ActivatedRoute,
     public services: ServiceService,
     private router: Router,
-    private settingsService: SettingsService
+    private settingsService: SettingsService,
+    private orderService:OrderService
   ) {}
 
   addNewFacility() {
@@ -90,6 +93,15 @@ export class TraceabilityComponent {
   }
 
   reload() {
+    this.route.params.subscribe(async (param) => {
+      let id = param["id"];
+     var orderDetails = await firstValueFrom(this.orderService.details(id))
+        // this.productServices.getProducts().subscribe((res: any) => {
+        //   this.loading = false;
+        //   this.products = res;
+        // });
+    })
+
     // todo
   }
 

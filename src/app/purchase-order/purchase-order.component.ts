@@ -1,9 +1,9 @@
 import { HttpClient } from "@angular/common/http";
-import { Component, Renderer2, ViewChild } from "@angular/core";
+import { AbstractType, Component, NgZone, Renderer2, ViewChild } from "@angular/core";
 import { DataTableDirective } from "angular-datatables";
 import { DataTablesResponse } from "../models/datatables-response.model";
 import { OrderService } from "../services/order.service";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import Swal from "sweetalert2";
 
 @Component({
@@ -12,72 +12,32 @@ import Swal from "sweetalert2";
   styleUrl: "./purchase-order.component.css",
 })
 export class PurchaseOrderComponent {
+  
   showForm = false;
   loading = false;
   @ViewChild(DataTableDirective, { static: false })
   datatableElement!: DataTableDirective;
 
+  selectedId: string | undefined;
   dtOptions: any = {};
   constructor(
     private httpClient: HttpClient,
     private orderService: OrderService,
-    private renderer: Renderer2,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute,
+private zone:NgZone,
+
   ) {}
-  add() {}
-  delete(guid: string) {
-    Swal.fire({
-      title: "Do you want to delete?",
-      showCancelButton: true,
-      confirmButtonText: "Yes, Delete",
-      confirmButtonColor: "#81C784",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.loading = true;
-        // this.CustomerService.deleteCustomer(guid).subscribe(
-        //   () => {
-        //     Swal.fire({
-        //       icon: "success",
-        //       title: "Successfully deleted",
-        //       showConfirmButton: true,
-        //       confirmButtonColor: "#81C784",
-        //     });
-        //     this.loading = false;
-        //     this.reload();
-        //   },
-        //   () => {
-        //     Swal.fire({
-        //       icon: "info",
-        //       title: "The customer can't be deleted. It has associated items.",
-        //       showConfirmButton: true,
-        //     });
-        //     this.loading = false;
-        //   }
-        // );
+  ngOnInit() {
+    this.route.params.subscribe((param: any) => {
+      const id = param["id"];
+      if (id) {
+        this.showForm = true;
+        this.selectedId = id;
+      } else {
+        this.loadTable();
       }
     });
-  }
-
-  attachEventListeners() {
-    const editButtons = document.querySelectorAll(".edit-btn");
-    const deleteButtons = document.querySelectorAll(".delete-btn");
-
-    editButtons.forEach((button) => {
-      const guid = button.getAttribute("data-guid");
-      if (guid) {
-        this.renderer.listen(button, "click", () => this.edit(guid));
-      }
-    });
-
-    deleteButtons.forEach((button) => {
-      const guid = button.getAttribute("data-guid");
-      if (guid) {
-        this.renderer.listen(button, "click", () => this.delete(guid));
-      }
-    });
-  }
-  edit(guid: string) {
-    this.router.navigate(["/customer/edit", guid]);
   }
 
   loadTable() {
@@ -98,7 +58,6 @@ export class PurchaseOrderComponent {
                 recordsFiltered: resp.recordsFiltered,
                 data: resp.data,
               });
-              that.attachEventListeners();
             },
             (error) => {
               console.error("Server error response:", error); // Log the error response
@@ -107,33 +66,69 @@ export class PurchaseOrderComponent {
       },
       columns: [
         {
-          title: "Name",
-          data: "firstName",
-          render: function (data: any, type: any, row: any) {
-            return `${row.firstName} ${row.lastName}`;
+          title: "Order Number",
+          data: "customOrderNumber", // Backend property name
+        },
+        {
+          title: "Billing Address ID",
+          data: "billingAddressId", // Backend property name
+        },
+        {
+          title: "Customer ID",
+          data: "customerId", // Backend property name
+        },
+
+        {
+          title: "Order Status",
+          data: "orderStatusId", // Backend property name
+        },
+        {
+          title: "Created On",
+          data: "createdOnUtc", // Backend property name
+          render: function (data: any) {
+            const date = new Date(data);
+            return date.toLocaleDateString(); // Format date for display
           },
         },
-        { title: "Email", data: "email" },
-        { title: "Active", data: "active" },
         {
           title: "Actions",
-          data: "actions", // Add a placeholder data field to avoid validation errors
+          data: "actions", // No backend property, used for actions
+          orderable: false, // Disable sorting
+          searchable: false, // Disable searching
           render: function (data: any, type: any, row: any) {
             return `
-             <button class="text-indigo-600 hover:text-indigo-900 cursor-pointer edit-btn" data-guid="${row.guid}">Edit</button>
-            `;
+              <button id="edit-btn" class="inline-flex items-center justify-center rounded-md border border-indigo-600  px-4 py-2 text-sm font-medium text-indigo-600 shadow-sm hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" data-id="${row.id}">
+                Edit
+              </button>
+              <button id="traceability-btn" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" data-id="${row.id}">
+                Traceability
+              </button>`;
           },
         },
       ],
     };
-    // $(document).on('click', '.edit-btn', function() {
-    //   const guid = $(this).data('guid');
-    //   this.editCustomer(guid);
+    $(document).on("click", "#edit-btn", function () {
+      const guid = $(this).data("id");
+      that.router.navigate(["/po/", guid]);
+    });
+    $(document).on("click", "#traceability-btn", function () {
+      const guid = $(this).data("id");
+      that.router.navigate(["/traceability/", guid]);
+    });
+  }
 
-    // });
-    // $(document).on('click', '.delete-btn', function() {
-    //   const guid = $(this).data('guid');
-    //   this.deleteCustomer(guid);
-    // });
+  onCloseFromChild(closeValue: boolean) {
+
+    this.zone.run(() => {
+      this.showForm = closeValue;
+      this.resetAll();
+      this.loadTable();
+    });
+  }
+
+  resetAll() {
+    this.selectedId = undefined;
+    this.showForm = false;
+    this.router.navigateByUrl('/po');
   }
 }

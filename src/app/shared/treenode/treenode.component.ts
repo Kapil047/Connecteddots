@@ -8,8 +8,6 @@ import { FileUploaderComponent } from "../file-uploader/file-uploader.component"
 
 @Component({
   selector: "app-tree-node",
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: "./treenode.component.html",
   styleUrl: "./treenode.component.css",
 })

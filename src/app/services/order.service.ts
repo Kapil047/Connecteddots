@@ -1,11 +1,18 @@
-import { Injectable } from '@angular/core';
-import { ServiceService } from './service.service';
+import { Injectable } from "@angular/core";
+import { ServiceService } from "./service.service";
+import { HttpClient } from "@angular/common/http";
+import { Order } from "../models/order.model";
+import { Observable } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class OrderService {
   API_URL = `${this.services.APIUrl}/order`;
 
-  constructor(private services:ServiceService) { }
+  constructor(private services: ServiceService, private http: HttpClient) {}
+
+  details(id: string):any {
+    return this.http.get(`${this.API_URL}/${id}`);
+  }
 }

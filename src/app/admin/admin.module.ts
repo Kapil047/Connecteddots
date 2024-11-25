@@ -30,7 +30,6 @@ import { ViewQuestionsComponent } from "./view-questions/view-questions.componen
 import { CountriesComponent } from "./countries/countries.component";
 import { StateComponent } from "./state/state.component";
 import { ProductSearchComponent } from "../dialog/product-search/product-search.component";
-import { CategoryComponent } from "./category/category.component";
 import { MatDialogModule } from "@angular/material/dialog";
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatOptionModule } from '@angular/material/core';
@@ -50,192 +49,8 @@ import { AddProcessComponent } from "../add-process/add-process.component";
 import { FileUploaderComponent } from "../shared/file-uploader/file-uploader.component";
 import { PurchaseOrderComponent } from "../purchase-order/purchase-order.component";
 import { AddPurchaseOrderComponent } from "../add-purchase-order/add-purchase-order.component";
-
-const routes: Routes = [
-  {
-    path: "",
-    redirectTo: "/dashboard",
-    pathMatch: "full",
-    title: "Dashboard",
-  },
-  {
-    path: "dashboard",
-    component: DashboardComponent,
-    pathMatch: "full",
-    title: "Dashboard",
-  },
-  {
-    path: "customer/:action",
-    component: CustomersComponent,
-    title: "Customer",
-  },
-  {
-    path: "customer/:action/:id",
-    component: CustomersComponent,
-    title: "Customer",
-  },
-  {
-    path: "pages-in-roles",
-    component: PagesinrolesComponent,
-    pathMatch: "full",
-  },
-  {
-    path: "email-manager",
-    redirectTo: "emailmanager/list",
-    pathMatch: "full",
-  },
-  {
-    path: "email-manager/:action/:id",
-    component: EmailmanagerComponent,
-    title: "Email Manager",
-  },
-  {
-    path: "emailmanager/:action",
-    component: EmailmanagerComponent,
-    title: "Email Manager",
-  },
-  {
-    path: "traceability",
-    redirectTo: "traceability/list",
-    pathMatch: "full",
-  },
-  {
-    path: "traceability/:action/:id",
-    component: TraceabilityComponent,
-    title: "traceability",
-  },
-  {
-    path: "traceability/:action",
-    component: TraceabilityComponent,
-    title: "traceability",
-  },
-  {
-    path: "settings",
-    component: SettingsComponent,
-    title: "Settings",
-  },
-  {
-    path: "settings/country/:action",
-    component: CountryComponent,
-    title: "Country",
-  },
-  {
-    path: "settings/country/:action/:id",
-    component: CountryComponent,
-    title: "Country",
-  },
-  {
-    path: "topic/:action",
-    component: TopicComponent,
-    title: "Topic",
-  },
-  {
-    path: "topic/:action/:id",
-    component: TopicComponent,
-    title: "Topic",
-  },
-  {
-    path: "user/:action",
-    component: UserComponent,
-    title: "User",
-  },
-  {
-    path: "user/:action/:id",
-    component: UserComponent,
-    title: "User",
-  },
-  {
-    path: "product-category/:action",
-    component: ProductCategoryComponent,
-    title: "Category",
-  },
-  {
-    path: "product-category/:action/:id",
-    component: ProductCategoryComponent,
-    title: "Category",
-  },
-  {
-    path: "product/:action",
-    component: ProductComponent,
-    title: "Product",
-  },
-  {
-    path: "product/:action/:id",
-    component: ProductComponent,
-    title: "Product",
-  },
-  {
-    path: "forms/:action",
-    component: FormsComponent,
-    title: "Forms",
-  },
-  {
-    path: "forms/:action/:id",
-    component: FormsComponent,
-    title: "Forms",
-  },
-  {
-    path: "questions/:action",
-    component: QuestionsComponent,
-    title: "Forms",
-  },
-  {
-    path: "questions/:action/:id",
-    component: QuestionsComponent,
-    title: "Forms",
-  },
-  {
-    path: "allSettings/:action",
-    component: AllSettingsComponent,
-    title: "All Settings",
-  },
-  {
-    path: "allSettings/:action/:id",
-    component: AllSettingsComponent,
-    title: "All Settings",
-  },
-  {
-    path: "countries/:action",
-    component: CountriesComponent,
-    title: "Countries",
-  },
-  {
-    path: "countries/:action/:id",
-    component: CountriesComponent,
-    title: "Countries",
-  },
-  
-  {
-    path: "submissions/:id",
-    component: SubmissionsComponent,
-    title: "Submissions",
-  },
-  {
-    path: "category",
-    component: CategoryComponent,
-    title: "Category",
-  },
-  {
-    path: "assignrole/:action",
-    component: AssignRoleComponent,
-    title: "Assign Roles",
-  },
-  {
-    path: "assignrole/:action/:id",
-    component: AssignRoleComponent,
-    title: "Assign Roles",
-  },
-  {
-    path: "po/:action/:id",
-    component: PurchaseOrderComponent,
-    title: "Purchase Order",
-  },
-  {
-    path: "po/:action",
-    component: PurchaseOrderComponent,
-    title: "Purchase Order",
-  },
-];
+import { routes } from "../admin/admin.routes";
+import { AddOrderItemComponent } from "../dialog/add-order-item/add-order-item.component";
 
 const quillmodules = {
   toolbar: [
@@ -280,7 +95,6 @@ const quillmodules = {
     CountriesComponent,
     StateComponent,
     ProductSearchComponent,
-    CategoryComponent,
     AddCustomerComponent,
     ViewcitiesComponent,
     SubmissionsComponent,
@@ -288,7 +102,10 @@ const quillmodules = {
     TraceabilityProcessComponent,
     AddProcessComponent,
     FileUploaderComponent,
-    PurchaseOrderComponent
+    PurchaseOrderComponent,
+    AddPurchaseOrderComponent,
+    TreenodeComponent,
+    AddOrderItemComponent
   ],
   imports: [
     CommonModule,
@@ -310,8 +127,6 @@ const quillmodules = {
         },
     }),
     DataTablesModule,
-    TreenodeComponent,
-    AddPurchaseOrderComponent
 ],
   exports: [],
 })

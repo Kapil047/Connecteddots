@@ -1,1 +1,254 @@
-<p>add-purchase-order works!</p>
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="">
+  <div class="bg-white py-0">
+    <div class="px-0 lg:px-0">
+      <div class="mx-auto lg:mx-0 flex place-content-between">
+        <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          {{ selectedId ? "Edit Order" : "Add Order" }}
+        </h2>
+        <p class="mt-2 text-sm leading-8 text-gray-400 font-light">
+          <a
+            routerLink="/po"
+            [style.color]="services.getTextColor()"
+            class="hover:text-hover-color"
+          >
+            Order
+          </a>
+          / {{ selectedId ? "Edit" : "Add" }} Order
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+    <div class="col-span-2">
+      <form
+        [formGroup]="valuesForm"
+        class="space-y-8 divide-y divide-gray-200"
+      >
+        <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+          <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+            <!-- Order Number -->
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="order-number"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Order Number</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  id="order-number"
+                  name="order-number"
+                  type="text"
+                  formControlName="orderNumber"
+                  autocomplete="off"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- PO Date -->
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="po-date"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >PO Date</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  id="po-date"
+                  name="po-date"
+                  type="date"
+                  formControlName="poDate"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Deadline Date -->
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="deadline-date"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Deadline Date</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  id="deadline-date"
+                  name="deadline-date"
+                  type="date"
+                  formControlName="deadlineDate"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Delivery Date -->
+            <div
+              class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+            >
+              <label
+                for="delivery-date"
+                class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+                >Delivery Date</label
+              >
+              <div class="mt-1 sm:col-span-2 sm:mt-0">
+                <input
+                  id="delivery-date"
+                  name="delivery-date"
+                  type="date"
+                  formControlName="deliveryDate"
+                  class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5">
+          <div class="flex justify-end">
+            <button
+              (click)="resetAll()"
+              type="button"
+              class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            >
+              Cancel
+            </button>
+            <button
+              *ngIf="selectedId"
+              [disabled]="loading"
+              [class.disabled:opacity-75]="loading"
+              type="button"
+              (click)="delete()"
+              class="ml-3 rounded-md border border-red-300 bg-red-50 py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            >
+              Delete
+            </button>
+            <button
+              [disabled]="loading"
+              [class.disabled:opacity-75]="loading"
+              type="button"
+              (click)="save()"
+              class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div
+  class="mt-4 p-4 sm:px-2 shadow-sm ring-1 ring-black ring-opacity-5"
+  *ngIf="orderDetails"
+>
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <h1 class="text-xl font-semibold text-gray-900">Order Items</h1>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <button
+        type="button"
+        (click)="addItem()"
+        class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
+      >
+        Add New
+      </button>
+    </div>
+  </div>
+  <div class="mt-8 flex flex-col">
+    <div class="my-2 mx-4 sm:mx-6 lg:mx-0">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <div class="shadow-sm ring-1 ring-black ring-opacity-5">
+          <table class="min-w-full border-separate" style="border-spacing: 0">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
+                >
+                  Product
+                </th>
+
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Details
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter"
+                >
+                  Quantity
+                </th> 
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Edit</span>
+                </th>
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 border-b border-gray-300 bg-gray-50 bg-opacity-75 py-3.5 pr-4 pl-3 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8"
+                >
+                  <span class="sr-only">Delete</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr *ngFor="let item of orderDetails?.orderItems; let i = index">
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  {{ item.product }}
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden sm:table-cell"
+                >
+                  <div>{{item.style}}</div>
+                  <div>{{item.color}}</div>
+                  <div>{{item.uom}}</div>
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 px-3 py-4 text-sm text-gray-500 hidden lg:table-cell"
+                >
+                 <span>{{item.quantity}}</span>
+                </td>
+                <td
+                  class="relative whitespace-break-spaces border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm font-medium sm:pr-6 lg:pr-8"
+                >
+            
+                </td>
+                <td
+                  class="whitespace-break-spaces border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8"
+                >
+                  <a
+                   
+                    class="mx-2 text-indigo-600 hover:text-indigo-900 cursor-pointer delete-btn"
+                    >Delete<span class="sr-only"></span>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

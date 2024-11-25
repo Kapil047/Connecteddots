@@ -1,0 +1,195 @@
+<div
+  class="fixed z-50 opacity-25 bg-gray-400 h-full w-full top-0 left-0"
+  *ngIf="loading"
+>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+
+<div class="p-5 bg-white mat-dialog-container">
+  <form [formGroup]="orderItemForm" class="space-y-8 divide-y divide-gray-200">
+    <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+      <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+        <!-- Product ID -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="productId"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Product ID</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="productId"
+              name="productId"
+              type="number"
+              formControlName="productId"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+
+
+        <!-- Quantity -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="quantity"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Quantity</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              formControlName="quantity"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Style -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="style"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Style</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="style"
+              name="style"
+              type="text"
+              formControlName="style"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Attribute Description -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="attributeDescription"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Attribute Description</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="attributeDescription"
+              name="attributeDescription"
+              type="text"
+              formControlName="attributeDescription"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Weight -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="weight"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Weight</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="weight"
+              name="weight"
+              type="text"
+              formControlName="weight"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Color -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="color"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Color</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="color"
+              name="color"
+              type="text"
+              formControlName="color"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="product"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >Product</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="product"
+              name="product"
+              type="text"
+              formControlName="product"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- UOM -->
+        <div
+          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
+        >
+          <label
+            for="uom"
+            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
+            >UOM</label
+          >
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              id="uom"
+              name="uom"
+              type="text"
+              formControlName="uom"
+              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-5">
+      <div class="flex justify-end">
+        <button
+          (click)="resetForm()"
+          type="button"
+          class="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Cancel
+        </button>
+        <button
+          [disabled]="orderItemForm.invalid"
+          type="submit"
+          class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

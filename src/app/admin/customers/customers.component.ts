@@ -259,7 +259,6 @@ private renderer: Renderer2
     this.selectedCustomerId = undefined;
     this.showCustomerForm = false;
     this.router.navigateByUrl('/customer/list');
-    // this.loadTable();
   }
   
   onCloseFromChild(closeValue: boolean) {
