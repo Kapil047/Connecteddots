@@ -26,7 +26,8 @@ export class LineItemsComponent {
     this.lineItems = orderDetails.orderItems;
   }
   showTraceability(item:any) {
-    this.router.navigate(["/traceability", this.data,item.orderItemGuid ]);
     this.dialogRef.close();
+
+    this.router.navigate(["/traceability", this.data,item.orderItemGuid ]);
   }
 }

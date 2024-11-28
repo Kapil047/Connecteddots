@@ -32,12 +32,12 @@ export class AddPurchaseOrderComponent {
   showPassword = false;
   loading = false;
   progress: any;
-  orderDetails!: Order;
+  orderDetails!: any;
   valuesForm = this.fb.group({
     customerId: new FormControl("", [Validators.required]),
     orderNumber: new FormControl("", [Validators.required]), //PO
     deadlineDate: new FormControl(""),
-    poDate: [new FormControl("", [Validators.required])],
+    poDate: new FormControl("", [Validators.required]),
     deliveryDate: new FormControl(""),
   });
   constructor(
@@ -76,7 +76,11 @@ export class AddPurchaseOrderComponent {
           this.orderDetails?.customer
         );
       if (this.orderDetails.podate)
-        this.valuesForm.controls.poDate.setValue(this.datepipe.transform(this.orderDetails?.podate, "yyyy-MM-dd"));
+        this.valuesForm.controls.poDate.setValue(
+          this.datepipe.transform(this.orderDetails?.podate, "yyyy-MM-dd")
+        );
+    } else {
+      this.orderDetails = { orderItems: [], orderNotes: [] };
     }
 
     this.customers = await firstValueFrom(this.customerService.getCustomers());
@@ -89,40 +93,49 @@ export class AddPurchaseOrderComponent {
   private _filter(value: string): any {
     if (value != null) {
       const filterValue = value.toLowerCase();
-      return this.customers.filter((option: any) =>
-        option.firstName?.toLowerCase().includes(filterValue) || 
-      option.lastName?.toLowerCase().includes(filterValue)
+      return this.customers.filter(
+        (option: any) =>
+          option.firstName?.toLowerCase().includes(filterValue) ||
+          option.lastName?.toLowerCase().includes(filterValue)
       );
     }
   }
-  validateCustomer()
-  {
+  validateCustomer() {
     let name = this.valuesForm.controls["customerId"].value?.trim();
-    if(name=='')return true
-    return this.customers.some((p: any) => `${p.firstName} ${p.lastName}` === name);
+    if (name == "") return true;
+    return this.customers.some(
+      (p: any) => `${p.firstName} ${p.lastName}` === name
+    );
   }
   save() {
     // if (this.valuesForm.invalid)
-      if (this.valuesForm.controls.orderNumber.value) {
-    let name = this.valuesForm.controls["customerId"].value?.trim();
+    if (this.valuesForm.controls.orderNumber.value) {
+      let name = this.valuesForm.controls["customerId"].value?.trim();
 
-        var data: Order = {
-          id:this.orderDetails.id,
-          customOrderNumber: this.valuesForm.controls.orderNumber.value,
-          deadline: this.valuesForm.controls.deadlineDate.value ?? undefined,
-          deliveryDate: this.valuesForm.controls.deliveryDate.value ?? undefined,
-          podate: this.valuesForm.controls.poDate.value ?? undefined,
-          orderItems: this.orderDetails.orderItems,
-          orderNotes: this.orderDetails.orderNotes,
-          customerId: this.customers.find((p: any) => `${p.firstName} ${p.lastName}` === name).id ,
-        };
-        this.orderService.save(data).subscribe(()=> Swal.fire({
+      var data: Order = {
+        id: this.orderDetails?.id,
+        customOrderNumber: this.valuesForm.controls.orderNumber.value,
+        deadline: this.valuesForm.controls.deadlineDate.value || undefined,
+        deliveryDate: this.valuesForm.controls.deliveryDate.value || undefined,
+        podate: this.valuesForm.controls.poDate.value || undefined,
+        orderItems: this.orderDetails?.orderItems,
+        orderNotes: this.orderDetails?.orderNotes,
+        customerId: this.customers.find(
+          (p: any) => `${p.firstName} ${p.lastName}` === name
+        ).id,
+      };
+      const cleanedData = Object.fromEntries(
+        Object.entries(data).filter(([_, value]) => value !== undefined && value !== "")
+      );
+      this.orderService.save(cleanedData).subscribe(() =>
+        Swal.fire({
           icon: "success",
           title: "Successfully Saved",
           showConfirmButton: true,
           confirmButtonColor: "#81C784",
-        }));
-      }
+        })
+      );
+    }
   }
   delete() {}
   resetAll() {
