@@ -7,12 +7,13 @@
       <div class="grid grid-cols-1">
        
         <div>
-          <form [formGroup]="supplierForm">
+          <form [formGroup]="valuesForm">
             <div class="pt-4">
               <div class="flex items-center space-x-3">
                 <input
                   type="text"
-                
+                [value]="orderDetails?.product"
+                readonly="true"
                   placeholder="Product Name"
                   class="block w-full max-w-lg rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-base p-3"
                 />
@@ -26,10 +27,8 @@
               >
                 Supplier name
               </label>
-              <mat-form-field appearance="outline" class="w-full max-w-lg">
                 <input
                   type="text"
-                  matInput
                   placeholder="Search suppliers..."
                   [matAutocomplete]="auto"
                   formControlName="supplier"
@@ -44,7 +43,6 @@
                     {{ user.firstName }} {{ user.lastName }}
                   </mat-option>
                 </mat-autocomplete>
-              </mat-form-field>
               
             
             </div>

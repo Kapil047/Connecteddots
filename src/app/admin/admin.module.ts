@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, DatePipe } from "@angular/common";
 import { RouterModule, Routes } from "@angular/router";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -51,6 +51,8 @@ import { PurchaseOrderComponent } from "../purchase-order/purchase-order.compone
 import { AddPurchaseOrderComponent } from "../add-purchase-order/add-purchase-order.component";
 import { routes } from "../admin/admin.routes";
 import { AddOrderItemComponent } from "../dialog/add-order-item/add-order-item.component";
+import {MatTooltipModule} from '@angular/material/tooltip';
+import { LineItemsComponent } from "../line-items/line-items.component";
 
 const quillmodules = {
   toolbar: [
@@ -105,7 +107,8 @@ const quillmodules = {
     PurchaseOrderComponent,
     AddPurchaseOrderComponent,
     TreenodeComponent,
-    AddOrderItemComponent
+    AddOrderItemComponent,
+    LineItemsComponent
   ],
   imports: [
     CommonModule,
@@ -127,7 +130,9 @@ const quillmodules = {
         },
     }),
     DataTablesModule,
+    MatTooltipModule,
 ],
+providers: [DatePipe],
   exports: [],
 })
 export class AdminModule {}

@@ -62,7 +62,7 @@ export const routes: Routes = [
     title: "Email Manager",
   },
   {
-    path: "traceability/:id",
+    path: "traceability/:orderId/:orderItemGuid",
     component: TraceabilityComponent,
     title: "traceability",
   },

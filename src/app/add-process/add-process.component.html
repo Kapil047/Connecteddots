@@ -10,7 +10,7 @@
         <h3 class="text-lg font-medium leading-6 text-gray-900"></h3>
       </div>
       <div class="space-y-2 sm:space-y-2">
-        <div *ngIf="data.subContractor"
+        <div *ngIf="processData.subContractor"
           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
         >
           <label
@@ -23,8 +23,27 @@
               type="text"
               placeholder="Supplier"
               formControlName="supplier"
+              (change)="validateSupplier()"
+                  autocomplete="nothing"
+                  [matAutocomplete]="auto"
               class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
             />
+
+            <mat-autocomplete
+            #auto="matAutocomplete"
+          >
+            <mat-option
+              *ngFor="let value of filteredOptions | async"
+              [value]="value.firstName + ' ' + value.lastName"
+              class=""
+              style="height: 28px"
+              matTooltipPosition="right"
+              [matTooltip]="value.firstName + ' ' + value.firstName"
+            >
+              {{ value.firstName }} 
+              {{ value.lastName }}
+            </mat-option>
+          </mat-autocomplete>
           </div>
         </div>
         <div

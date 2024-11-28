@@ -15,4 +15,7 @@ export class OrderService {
   details(id: string):any {
     return this.http.get(`${this.API_URL}/${id}`);
   }
+  save(orderDetails:Order):any {
+    return this.http.post(`${this.API_URL}`,JSON.stringify(orderDetails),this.services.headers);
+  }
 }

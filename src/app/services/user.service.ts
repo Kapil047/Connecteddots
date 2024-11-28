@@ -44,7 +44,12 @@ export class UserService {
   }
   
   getUsers(){
+   
     return this.http.get(`${this.APIUrl}`);
+
+  }
+  getSuppliers(){
+    return this.http.get(`${this.APIUrl}?f='supplier`);
 
   }
   updatePassword(request:IUpdatePassword) {

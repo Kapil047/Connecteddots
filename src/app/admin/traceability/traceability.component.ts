@@ -92,10 +92,14 @@ export class TraceabilityComponent {
     // todo
   }
 
+  orderId!:string
+  orderItemGuid!:string
   reload() {
     this.route.params.subscribe(async (param) => {
-      let id = param["id"];
-     var orderDetails = await firstValueFrom(this.orderService.details(id))
+      let orderId = param["orderId"];
+      let orderItemGuid = param["orderItemGuid"];
+      this.orderId = orderId;
+      this.orderItemGuid = orderItemGuid;
         // this.productServices.getProducts().subscribe((res: any) => {
         //   this.loading = false;
         //   this.products = res;

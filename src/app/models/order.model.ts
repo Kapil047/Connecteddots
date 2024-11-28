@@ -1,15 +1,11 @@
 export interface Order {
-    id: string;
+    id?: string;
     customOrderNumber: string;
-    billingAddressId: number;
+    customer?: string;
     customerId: number;
-    storeId: number;
-    orderStatusId: number;
-    shippingStatusId: number;
-    paymentStatusId: number;
-    orderSubtotalInclTax: number;
-    orderTotal: number;
-    createdOnUtc: string; // Use Date if you plan to parse this into a Date object
+    deadline?: string; // Use Date if you plan to parse this into a Date object
+    podate?: string; // Use Date if you plan to parse this into a Date object
+    deliveryDate?: string; // Use Date if you plan to parse this into a Date object
     orderItems: OrderItem[];
     orderNotes: OrderNote[];
   }

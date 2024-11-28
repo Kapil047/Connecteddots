@@ -30,7 +30,8 @@
     <div class="overflow-x-auto my-2 lg:mx-0">
       <div class="inline-block min-w-full py-2 align-middle">
         <div class="">
-          <table datatable [dtOptions]="dtOptions" class="row-border hover">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover" id="orders-table">
+         
             <tfoot>
               <tr>
                 <th *ngFor="let column of dtOptions.columns">
@@ -42,6 +43,7 @@
                   />
                 </th>
               </tr>
+              
             </tfoot>
           </table>
         </div>

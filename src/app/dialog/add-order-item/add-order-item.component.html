@@ -6,7 +6,7 @@
 </div>
 
 <div class="p-5 bg-white mat-dialog-container">
-  <form [formGroup]="orderItemForm" class="space-y-8 divide-y divide-gray-200">
+  <form [formGroup]="valuesForm" class="space-y-8 divide-y divide-gray-200">
     <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
       <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
         <!-- Product ID -->
@@ -16,20 +16,37 @@
           <label
             for="productId"
             class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
-            >Product ID</label
+            >Product</label
           >
           <div class="mt-1 sm:col-span-2 sm:mt-0">
             <input
               id="productId"
               name="productId"
-              type="number"
+              type="text"
+              (change)="validateProduct()"
               formControlName="productId"
+              autocomplete="nothing"
+              [matAutocomplete]="auto"
               class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
             />
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              (optionSelected)="selectProduct($event.option.value)"
+            >
+              <mat-option
+                *ngFor="let value of filteredOptions | async"
+                [value]="value.name"
+                class=""
+                style="height: 28px"
+                matTooltipPosition="right"
+                [matTooltip]="value.name"
+              >
+                {{ value.name }}
+              </mat-option>
+            </mat-autocomplete>
+            <div *ngIf="!validateProduct()" class="text-xs text-red-500">*Please select correct product</div>
           </div>
         </div>
-
-
 
         <!-- Quantity -->
         <div
@@ -48,6 +65,7 @@
               formControlName="quantity"
               class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
             />
+            <div *ngIf="valuesForm.controls.quantity.invalid" class="text-xs text-red-500">*Required</div>
           </div>
         </div>
 
@@ -81,13 +99,13 @@
             >Attribute Description</label
           >
           <div class="mt-1 sm:col-span-2 sm:mt-0">
-            <input
+            <textarea
               id="attributeDescription"
+              rows="4"
               name="attributeDescription"
-              type="text"
               formControlName="attributeDescription"
               class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
-            />
+            ></textarea>
           </div>
         </div>
 
@@ -131,26 +149,6 @@
           </div>
         </div>
 
-        <!-- Product -->
-        <div
-          class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
-        >
-          <label
-            for="product"
-            class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2"
-            >Product</label
-          >
-          <div class="mt-1 sm:col-span-2 sm:mt-0">
-            <input
-              id="product"
-              name="product"
-              type="text"
-              formControlName="product"
-              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
-            />
-          </div>
-        </div>
-
         <!-- UOM -->
         <div
           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
@@ -168,6 +166,8 @@
               formControlName="uom"
               class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:max-w-xs sm:text-sm"
             />
+            <div *ngIf="valuesForm.controls.uom.invalid" class="text-xs text-red-500">*Required</div>
+
           </div>
         </div>
       </div>
@@ -183,9 +183,11 @@
           Cancel
         </button>
         <button
-          [disabled]="orderItemForm.invalid"
+          [disabled]="valuesForm.invalid || !validateProduct()"
           type="submit"
-          class="ml-3 inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          (click)="save()"
+          [ngClass]="(valuesForm.invalid || !validateProduct())?'bg-indigo-100 cursor-not-allowed':'bg-indigo-600 hover:bg-indigo-700'"
+          class="ml-3 inline-flex justify-center rounded-md border border-transparent  py-2 px-4 text-sm font-medium text-white shadow-sm  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         >
           Save
         </button>

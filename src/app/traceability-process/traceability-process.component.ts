@@ -1,34 +1,44 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, Input, OnInit } from "@angular/core";
 import { UserService } from "../services/user.service";
-import { Observable } from "rxjs";
+import { firstValueFrom, Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { AddProcessComponent } from "../add-process/add-process.component";
+import { OrderService } from "../services/order.service";
 @Component({
   selector: "app-traceability-process",
   templateUrl: "./traceability-process.component.html",
   styleUrl: "./traceability-process.component.css",
 })
 export class TraceabilityProcessComponent implements OnInit {
+  @Input() orderId!: string;
+  @Input() orderItemGuid!: string;
   selectedType = "manufacturer";
   users: any[] = [];
   filteredUsers!: Observable<any[]>;
   showDropdown = false;
-  supplierForm: FormGroup = this.fb.group({
+  valuesForm: FormGroup = this.fb.group({
     subcontractor: new FormControl("no"),
-    supplier: new FormControl(""),
+    supplier: new FormControl("")
   });
 
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private orderService:OrderService
   ) {}
 
-  ngOnInit() {
+  orderDetails: any = [];
+  async ngOnInit() {
+
+
+    let orderDetails:any = await firstValueFrom(this.orderService.details(this.orderId))
+    
+this.orderDetails = orderDetails.orderItems.find((item:any) => item.orderItemGuid)
     this.loadUsers();
-    this.filteredUsers = this.supplierForm.get("supplier")!.valueChanges.pipe(
+    this.filteredUsers = this.valuesForm.get("supplier")!.valueChanges.pipe(
       startWith(""),
       map((searchTerm) =>
         searchTerm ? this.filterItems(searchTerm) : this.users.slice()
@@ -52,9 +62,9 @@ export class TraceabilityProcessComponent implements OnInit {
   }
 
   loadUsers(): void {
-    this.userService.getUsers().subscribe(
+    this.userService.getSuppliers().subscribe(
       (data: any) => {
-        this.users = data.filter((user: any) => user.roles === "Supplier");
+        this.users = data
       },
       (error: any) => {
         console.error("Error fetching users", error);
@@ -159,7 +169,7 @@ export class TraceabilityProcessComponent implements OnInit {
   // };
 
   add() {
-    const selectedSupplier = this.supplierForm.get("supplier")!.value;
+    const selectedSupplier = this.valuesForm.get("supplier")!.value;
 
     // If supplier is found, proceed to add the supplier to the JSON object
     if (selectedSupplier) {
@@ -175,7 +185,7 @@ export class TraceabilityProcessComponent implements OnInit {
         name: this.displaySupplier(selectedSupplier),
         supplierId: supplierId,
         type: this.selectedType,
-        subContractor: this.supplierForm.controls['subcontractor'].value=="no"?false:true,
+        subContractor: this.valuesForm.controls['subcontractor'].value=="no"?false:true,
       });
 
       // Update the main JSON object
@@ -191,7 +201,7 @@ export class TraceabilityProcessComponent implements OnInit {
     return JSON.stringify(this.json);
   }
   resetAll() {
-    this.supplierForm.reset();
+    this.valuesForm.reset();
     this.selectedType = "manufacturer";
   }
 }
