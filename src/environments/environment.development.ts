@@ -1,6 +1,6 @@
 export const environment = {
-  // coreAppURL: 'https://localhost:7145',
-  coreAppURL: 'https://apiconnectingdots.ensuenotech.com',
+  coreAppURL: 'https://localhost:7145',
+  // coreAppURL: 'https://apiconnectingdots.ensuenotech.com',
     authentication: {
       rsa: {
         key: 'ETdashboard',

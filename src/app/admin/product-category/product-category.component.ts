@@ -144,7 +144,9 @@ export class ProductCategoryComponent {
   reload() {
     this.productServices.getProductCategories().subscribe((res: any) => {
       this.loading = false;
+
       this.categories = res;
+      console.log({ categories: this.categories });
     });
     this.route.params.subscribe((param: any) => {
       this.action = param['action'];

@@ -165,6 +165,7 @@ export class PurchaseOrderComponent {
         },
       ],
     };
+    
     $(document).on("click", "#edit-btn", function () {
       const guid = $(this).data("id");
       that.router.navigate(["/po/", guid]);

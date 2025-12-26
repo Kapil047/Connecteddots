@@ -1,4 +1,4 @@
-<div
+<!-- <div
   class="pt-5 px-5 flex flex-wrap items-center justify-between sm:flex-nowrap mat-dialog-container"
 >
   <h3 class="text-lg font-medium leading-6 text-gray-900">Add Process</h3>
@@ -72,17 +72,19 @@
             >Process</label
           >
           <div class="mt-1 sm:col-span-2 sm:mt-0">
-            <select
-              name="process"
-              id="process"
-              formControlName="process"
-              class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-            >
-              <option *ngFor="let item of processes" value="item.id">
-                {{ item.name }}
-              </option>
-            </select>
-          </div>
+  <select
+    name="process"
+    id="process"
+    formControlName="process"
+    class="block w-full max-w-lg rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+  >
+    <option *ngFor="let item of categories" [value]="item.name">
+      {{ item.name }}
+    </option>
+  </select>
+</div>
+
+          
         </div>
         <div
           class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-2"
@@ -101,8 +103,11 @@
             >
               <option value="supplier">Supplier</option>
               <option value="manufacturer">Manufaturer</option>
+              <option value="subcontractors">subcontractors</option>
               <option value="trader">Trader</option>
-            </select>
+              <option value="Farmer">farmer</option>
+              <option value="Rowmeterial">Rowmeterial</option>
+            </select> 
           </div>
         </div>
       </div>
@@ -111,6 +116,214 @@
           type="button"
           (click)="saveProcess()"
           class="py-2 bg-indigo-600 text-white px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 hover:text-white transition-colors duration-200 ease-in-out"
+        >
+          Add Process
+        </button>
+        <button
+          type="button"
+          mat-dialog-close=""
+          class="py-2 px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-gray-200 transition-colors duration-200 ease-in-out"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</form> -->
+
+<div class="pt-5 px-5 flex flex-wrap items-center justify-between sm:flex-nowrap mat-dialog-container">
+  <h3 class="text-lg font-medium leading-6 text-gray-900">Add Process</h3>
+</div>
+
+<form [formGroup]="valuesForm" class="space-y-10 divide-y divide-gray-200 p-5">
+  <div class="space-y-8 divide-y divide-gray-200 sm:space-y-5">
+    <div class="space-y-6 pt-8 sm:space-y-5 sm:pt-4">
+      
+      <!-- Supplier/Vendor Information Section -->
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+        <div class="flex items-center mb-2">
+          <svg class="w-5 h-5 text-yellow-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+          <h4 class="text-sm font-semibold text-yellow-800">Missing document(s)</h4>
+        </div>
+      </div>
+
+      <!-- Supplier/Vendor Details -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Supplier / Vendor Details</h3>
+        
+        <!-- Supplier Name -->
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-4">
+          <label for="supplierName" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+            Supplier / Vendor Name *
+          </label>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              id="supplierName"
+              formControlName="supplierName"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              placeholder="Enter supplier name"
+            >
+            <mat-autocomplete #autoSupplier="matAutocomplete">
+              <mat-option
+                *ngFor="let supplier of filteredSuppliers | async"
+                [value]="supplier.companyName || supplier.firstName + ' ' + supplier.lastName"
+                class="text-sm"
+              >
+                {{ supplier.companyName || supplier.firstName + ' ' + supplier.lastName }}
+              </mat-option>
+            </mat-autocomplete>
+          </div>
+        </div>
+
+        <!-- Supplier Address -->
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-4">
+          <label for="supplierAddress" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+            Supplier / Vendor Address *
+          </label>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <textarea
+              id="supplierAddress"
+              formControlName="supplierAddress"
+              rows="3"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              placeholder="Enter complete address"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-4">
+          <label for="location" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+            Location *
+          </label>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              id="location"
+              formControlName="location"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              placeholder="City, State, Country"
+            >
+          </div>
+        </div>
+
+        <!-- Tax ID -->
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:pt-4">
+          <label for="taxId" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+            Tax ID
+          </label>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <input
+              type="text"
+              id="taxId"
+              formControlName="taxId"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              placeholder="Enter tax identification number"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Processes Section -->
+      <div class="space-y-4 pt-6 border-t border-gray-200">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Processes</h3>
+        
+        <!-- Process Selection -->
+        <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+          <label for="process" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+            Manufacturing Process *
+          </label>
+          <div class="mt-1 sm:col-span-2 sm:mt-0">
+            <select
+              id="process"
+              formControlName="process"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            >
+              <option value="">Select a process</option>
+              <option *ngFor="let item of categories" [value]="item.name">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Subcontractor Toggle -->
+        <div class="flex items-center mt-4">
+          <input
+            type="checkbox"
+            id="isSubcontractor"
+            formControlName="isSubcontractor"
+            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          >
+          <label for="isSubcontractor" class="ml-2 block text-sm text-gray-700">
+            This process is handled by a subcontractor
+          </label>
+        </div>
+
+        <!-- Facility Details (shown when not subcontractor) -->
+        <div *ngIf="!valuesForm.get('isSubcontractor')?.value" class="space-y-4 mt-4 p-4 bg-gray-50 rounded-lg">
+          <h4 class="text-md font-medium text-gray-900">Facility / Factory Details</h4>
+          
+          <!-- Facility Name -->
+          <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+            <label for="facilityName" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+              Facility / Factory Name *
+            </label>
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                id="facilityName"
+                formControlName="facilityName"
+                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                placeholder="Enter facility name"
+              >
+            </div>
+          </div>
+
+          <!-- Facility Address -->
+          <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+            <label for="facilityAddress" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+              Facility / Factory Address *
+            </label>
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <textarea
+                id="facilityAddress"
+                formControlName="facilityAddress"
+                rows="3"
+                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                placeholder="Enter facility address"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Facility Location -->
+          <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
+            <label for="facilityLocation" class="block text-sm font-medium text-gray-700 sm:mt-px sm:pt-2">
+              Location *
+            </label>
+            <div class="mt-1 sm:col-span-2 sm:mt-0">
+              <input
+                type="text"
+                id="facilityLocation"
+                formControlName="facilityLocation"
+                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                placeholder="City, State, Country"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-2 gap-3 pt-6">
+        <button
+          type="button"
+          (click)="saveProcess()"
+          [disabled]="!valuesForm.valid"
+          class="py-2 bg-indigo-600 text-white px-6 rounded-lg border border-gray-300 shadow-md text-base font-medium hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200 ease-in-out"
         >
           Add Process
         </button>

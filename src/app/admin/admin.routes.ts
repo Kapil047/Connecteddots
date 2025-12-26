@@ -67,6 +67,11 @@ export const routes: Routes = [
     title: "traceability",
   },
   {
+    path: "traceability/list",
+    component: TraceabilityComponent,
+    title: "traceability",
+  },
+  {
     path: "settings",
     component: SettingsComponent,
     title: "Settings",

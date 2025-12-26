@@ -20,6 +20,9 @@ export class TreenodeComponent {
 
   async ngOnInit() {
     this.json = this.data.json;
+
+
+    console.log({ nodeData: this.data });
   }
   addProcess(data: any) {
     const dialog = this.dialog.open(AddProcessComponent, {

@@ -6,37 +6,55 @@ import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { AddProcessComponent } from "../add-process/add-process.component";
 import { OrderService } from "../services/order.service";
+import { ProductsService } from "../services/products.service";
 @Component({
   selector: "app-traceability-process",
   templateUrl: "./traceability-process.component.html",
   styleUrl: "./traceability-process.component.css",
 })
 export class TraceabilityProcessComponent implements OnInit {
+  loading = true;
   @Input() orderId!: string;
   @Input() orderItemGuid!: string;
+  @Input() orderItemName!: string;
   selectedType = "manufacturer";
   users: any[] = [];
+  categories: any[] = [];
   filteredUsers!: Observable<any[]>;
   showDropdown = false;
   valuesForm: FormGroup = this.fb.group({
     subcontractor: new FormControl("no"),
-    supplier: new FormControl("")
+    supplier: new FormControl(""),
   });
 
   constructor(
     private userService: UserService,
+
+    private productServices: ProductsService,
     private fb: FormBuilder,
     private dialog: MatDialog,
-    private orderService:OrderService
+    private orderService: OrderService
   ) {}
 
+  reload() {
+    this.productServices.getProductCategories().subscribe((res: any) => {
+      this.loading = false;
+
+      this.categories = res;
+      console.log({ categories: this.categories });
+    });
+  }
   orderDetails: any = [];
   async ngOnInit() {
+    let orderDetails: any = await firstValueFrom(
+      this.orderService.details(this.orderId)
+    );
 
-
-    let orderDetails:any = await firstValueFrom(this.orderService.details(this.orderId))
-    
-this.orderDetails = orderDetails.orderItems.find((item:any) => item.orderItemGuid)
+    this.orderDetails = orderDetails.orderItems.find(
+      (item: any) => item.orderItemGuid)
+       this.orderDetails = orderDetails.orderItems.find(
+      (item: any) => item.orderItemName
+    );
     this.loadUsers();
     this.filteredUsers = this.valuesForm.get("supplier")!.valueChanges.pipe(
       startWith(""),
@@ -64,7 +82,7 @@ this.orderDetails = orderDetails.orderItems.find((item:any) => item.orderItemGui
   loadUsers(): void {
     this.userService.getSuppliers().subscribe(
       (data: any) => {
-        this.users = data
+        this.users = data;
       },
       (error: any) => {
         console.error("Error fetching users", error);
@@ -79,7 +97,7 @@ this.orderDetails = orderDetails.orderItems.find((item:any) => item.orderItemGui
 
   // json: any = {
   //   product: "Tshirt",
-   
+
   //   suppliers: [
   //     {
   //       name: "Supplier 1",
@@ -181,11 +199,14 @@ this.orderDetails = orderDetails.orderItems.find((item:any) => item.orderItemGui
       // Push the supplier details to the suppliers array
       let count = this.json.suppliers.length;
       updatedJson.suppliers.push({
-        id:count+1,
+        id: count + 1,
         name: this.displaySupplier(selectedSupplier),
         supplierId: supplierId,
         type: this.selectedType,
-        subContractor: this.valuesForm.controls['subcontractor'].value=="no"?false:true,
+        subContractor:
+          this.valuesForm.controls["subcontractor"].value == "no"
+            ? false
+            : true,
       });
 
       // Update the main JSON object
