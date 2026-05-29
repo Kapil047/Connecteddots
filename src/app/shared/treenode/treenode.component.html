@@ -1,6 +1,16 @@
 <div class="tree w-max">
-  <ul>
+  <!-- Save All Button at Top -->
+  <div class="fixed bottom-4 right-4 z-50">
+    <button 
+      (click)="saveAllNodes()"
+      [disabled]="isSaving"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg disabled:opacity-50"
+    >
+      {{ isSaving ? 'Saving...' : 'Save All Nodes' }}
+    </button>
+  </div>
 
+  <ul>
     <li *ngFor="let item of data">
       <div class="element">
         <div>
@@ -12,23 +22,21 @@
                 <div class="mb-2">
                   <span class="text-small">{{ item.process }}</span>
                 </div>
-                <div class="grid grid-cols-2 gap-1">
-                  <a (click)="addProcess(item)" title="Add Process" class="bg-gray-200 py-2 px-3 
-                  rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ item.subContractor? 'Supplier':'Process'}}</a>
+                <div class="grid grid-cols-3 gap-1">
+                  <a (click)="addProcess(item)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ item.subContractor? 'Supplier':'Process'}}</a>
                 
-                  <a (click)="upload(item)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Upload</a>
-                </div>
+                  <a (click)="upload(item)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
+                  
+                  <a (click)="saveNode(item)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
+                <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
+ </div>
                 <div *ngIf="item.files?.length>0">
                   <div class="mt-4 w-full text-left">
-                    <div
-                      *ngFor="let file of item.files"
-                      class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2"
-                    >
+                    <div *ngFor="let file of item.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
                       <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
                       <button class="text-red-500" (click)="removeFile(item,file)">Remove</button>
-                  </div>
-                </div> 
-                  
+                    </div>
+                  </div> 
                 </div>
               </a>
             </div>
@@ -42,27 +50,24 @@
               <div class="element">
                 <div class="title">
                   <span class="font-bold text-base">{{ component1.name }}</span>
-                  <div class="font-medium text-indigo-300">
-                    {{ component1.type }}
-                  </div> 
+                  <div class="font-medium text-indigo-300">{{ component1.type }}</div> 
                   <a title="{{ component1.process }}">
                     <div class="mb-2">
                       <span class="text-small">{{ component1.process }}</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-1">
-                      <a (click)="addProcess(component1)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component1.subContractor? 'Supplier':'Process'}}</a>
-                      <a (click)="upload(component1)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Upload</a>
-                    </div>
+                    <div class="grid grid-cols-3 gap-1">
+                      <a (click)="addProcess(component1)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component1.subContractor? 'Supplier':'Process'}}</a>
+                      <a (click)="upload(component1)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
+                      <a (click)="saveNode(component1)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
+                    <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
+ </div>
                     <div *ngIf="component1.files?.length>0">
                       <div class="mt-4 w-full text-left">
-                        <div
-                          *ngFor="let file of component1.files"
-                          class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2"
-                        >
+                        <div *ngFor="let file of component1.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
                           <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
                           <button class="text-red-500" (click)="removeFile(component1,file)">Remove</button>
-                      </div>
-                    </div> 
+                        </div>
+                      </div> 
                     </div>
                   </a>
                 </div>
@@ -74,70 +79,54 @@
                       <div class="element">
                         <a title="{{ component2.process }}">
                           <div class="">
-                            <span class="font-bold text-base">{{
-                              component2.name
-                            }}</span>
-                            <div class="font-medium text-indigo-300">
-                              {{ component2.type }}
-                            </div>
+                            <span class="font-bold text-base">{{ component2.name }}</span>
+                            <div class="font-medium text-indigo-300">{{ component2.type }}</div>
                             <a title="{{ component2.process }}">
                               <div class="mb-2">
                                 <span class="text-small">{{ component2.process }}</span>
                               </div>
-                              <div class="grid grid-cols-2 gap-1">
-                                <a (click)="addProcess(component2)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component2.subContractor? 'Supplier':'Process'}}</a>
-                                <a (click)="upload(component2)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Upload</a>
+                              <div class="grid grid-cols-3 gap-1">
+                                <a (click)="addProcess(component2)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component2.subContractor? 'Supplier':'Process'}}</a>
+                                <a (click)="upload(component2)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
+                                <a (click)="saveNode(component2)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
+ <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
+
                               </div>
                               <div *ngIf="component2.files?.length>0">
                                 <div class="mt-4 w-full text-left">
-                                  <div
-                                    *ngFor="let file of component2.files"
-                                    class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2"
-                                  >
+                                  <div *ngFor="let file of component2.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
                                     <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
                                     <button class="text-red-500" (click)="removeFile(component2,file)">Remove</button>
-                                </div>
-                              </div> 
+                                  </div>
+                                </div> 
                               </div>
                             </a>
                             <!-- Third level of components -->
                             <div>
                               <ul *ngIf="component2.components?.length">
-                                <li
-                                  *ngFor="
-                                    let component3 of component2.components
-                                  "
-                                >
+                                <li *ngFor="let component3 of component2.components">
                                   <div class="element">
                                     <a title="{{ component3.process }}">
                                       <div class="">
-                                        <span class="font-bold text-base">{{
-                                          component3.name
-                                        }}</span>
-                                        <div
-                                          class="font-medium text-indigo-300"
-                                        >
-                                          {{ component3.type }}
-                                        </div>
+                                        <span class="font-bold text-base">{{ component3.name }}</span>
+                                        <div class="font-medium text-indigo-300">{{ component3.type }}</div>
                                         <a title="{{ component3.process }}">
                                           <div class="mb-2">
                                             <span class="text-small">{{ component3.process }}</span>
                                           </div>
-                                          <div class="grid grid-cols-2 gap-1">
-                                            <a (click)="addProcess(component3)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Add {{ component3.subContractor? 'Supplier':'Process'}}</a>\
-                                            <a (click)="upload(component3)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out" >Upload</a>
-
-                                          </div>
+                                          <div class="grid grid-cols-3 gap-1">
+                                            <a (click)="addProcess(component3)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component3.subContractor? 'Supplier':'Process'}}</a>
+                                            <a (click)="upload(component3)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
+                                            <a (click)="saveNode(component3)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
+                                         <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
+  </div>
                                           <div *ngIf="component3.files?.length>0">
                                             <div class="mt-4 w-full text-left">
-                                              <div
-                                                *ngFor="let file of component3.files"
-                                                class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2"
-                                              >
+                                              <div *ngFor="let file of component3.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
                                                 <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
                                                 <button class="text-red-500" (click)="removeFile(component3,file)">Remove</button>
-                                            </div>
-                                          </div> 
+                                              </div>
+                                            </div> 
                                           </div>
                                         </a>
                                       </div>
@@ -156,28 +145,7 @@
             </li>
           </ul>
         </div>
-
-        <div>
-          <!-- <a (click)="addProcess()" title="Add Process" class="bg-gray-100 border border-gray-300 w-100 text-xs rounded-md" >Add Process</a> -->
-          <!-- Buttons for operations can be uncommented as needed -->
-          <!-- <a (click)="addChild(item.id)" title="Add Child">Add</a>
-          <a (click)="replaceChild(item.id)" title="Replace">Replace</a>
-          <a (click)="removeItem(item.id)" title="Remove">Remove</a> -->
-        </div>
       </div>
-      
     </li>
   </ul>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-

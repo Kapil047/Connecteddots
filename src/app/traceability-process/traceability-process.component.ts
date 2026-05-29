@@ -7,6 +7,8 @@ import { MatDialog } from "@angular/material/dialog";
 import { AddProcessComponent } from "../add-process/add-process.component";
 import { OrderService } from "../services/order.service";
 import { ProductsService } from "../services/products.service";
+import { TracibilityService } from "../services/tracibility.service";
+
 @Component({
   selector: "app-traceability-process",
   templateUrl: "./traceability-process.component.html",
@@ -22,67 +24,136 @@ export class TraceabilityProcessComponent implements OnInit {
   categories: any[] = [];
   filteredUsers!: Observable<any[]>;
   showDropdown = false;
+  orderDetails: any = [];
+  
   valuesForm: FormGroup = this.fb.group({
-    subcontractor: new FormControl("no"),
+    subcontractor: new FormControl(false),
     supplier: new FormControl(""),
   });
 
+  json: any = { product: "ProductName", suppliers: [] };
+
   constructor(
     private userService: UserService,
-
     private productServices: ProductsService,
     private fb: FormBuilder,
     private dialog: MatDialog,
-    private orderService: OrderService
+    private orderService: OrderService,
+    private tracibilityService: TracibilityService
   ) {}
 
-  reload() {
-    this.productServices.getProductCategories().subscribe((res: any) => {
-      this.loading = false;
-
-      this.categories = res;
-      console.log({ categories: this.categories });
-    });
-  }
-  orderDetails: any = [];
   async ngOnInit() {
+    this.loading = true;
+    console.log('Received orderItemGuid:', this.orderItemGuid);
+    
+    // Load order details
     let orderDetails: any = await firstValueFrom(
       this.orderService.details(this.orderId)
     );
-
-    this.orderDetails = orderDetails.orderItems.find(
-      (item: any) => item.orderItemGuid)
-       this.orderDetails = orderDetails.orderItems.find(
-      (item: any) => item.orderItemName
-    );
+    console.log('Order details loaded:', orderDetails);
+    
+    // Find the specific order item using GUID
+    if (this.orderItemGuid && this.orderItemGuid !== '00000000-0000-0000-0000-000000000000') {
+      this.orderDetails = orderDetails?.orderItems?.find(
+        (item: any) => item.orderItemGuid === this.orderItemGuid
+      );
+      console.log('Found order item:', this.orderDetails);
+    } else {
+      // If no GUID, take first order item
+      this.orderDetails = orderDetails?.orderItems?.[0];
+      if (this.orderDetails) {
+        this.orderItemGuid = this.orderDetails.orderItemGuid;
+        console.log('Using first order item GUID:', this.orderItemGuid);
+      }
+    }
+    
+    // Load existing traceability tree from backend
+    await this.loadExistingTree();
+    
     this.loadUsers();
     this.filteredUsers = this.valuesForm.get("supplier")!.valueChanges.pipe(
       startWith(""),
-      map((searchTerm) =>
-        searchTerm ? this.filterItems(searchTerm) : this.users.slice()
-      )
+      map((searchTerm) => {
+        if (!searchTerm) return this.users.slice();
+        return this.filterItems(searchTerm);
+      })
     );
+    
+    this.loading = false;
+  }
+
+  // ✅ Load existing tree from backend
+  async loadExistingTree() {
+    if (!this.orderItemGuid || this.orderItemGuid === '00000000-0000-0000-0000-000000000000') {
+      console.log('No valid orderItemGuid, skipping tree load');
+      return;
+    }
+    
+    try {
+      console.log('Loading tree for orderItemGuid:', this.orderItemGuid);
+      const response: any = await firstValueFrom(
+        this.tracibilityService.getTree(this.orderItemGuid)
+      );
+      
+      console.log('Tree response from backend:', response);
+      
+      if (response?.success && response.tree && response.tree.length > 0) {
+        // Convert backend tree format to frontend format
+        this.json.suppliers = this.convertBackendTreeToFrontend(response.tree);
+        console.log('Loaded tree data:', this.json.suppliers);
+      } else {
+        console.log('No existing tree found, starting fresh');
+        this.json.suppliers = [];
+      }
+    } catch (error) {
+      console.error('Error loading existing tree:', error);
+      this.json.suppliers = [];
+    }
+  }
+
+  // ✅ Convert backend tree structure to frontend format
+  convertBackendTreeToFrontend(backendNodes: any[], startId: number = 1): any[] {
+    if (!backendNodes || backendNodes.length === 0) return [];
+    
+    return backendNodes.map((node, index) => {
+      return {
+        id: startId + index,
+        guid: node.guid,
+        name: node.name,
+        type: node.type,
+        process: node.process || '',
+        supplierId: node.supplierId,
+        subContractor: node.subContractor || false,
+        orderItemGuid: node.orderItemGuid,
+        components: node.components ? this.convertBackendTreeToFrontend(node.components, (startId + index) * 10) : [],
+        files: node.files || [],
+        saved: true
+      };
+    });
   }
 
   filterItems(searchTerm: any): any[] {
-    const term = searchTerm;
+    let term = '';
+    if (typeof searchTerm === 'string') {
+      term = searchTerm.toLowerCase();
+    } else if (searchTerm && typeof searchTerm === 'object') {
+      term = (searchTerm.firstName || searchTerm.name || '').toLowerCase();
+    }
+    
+    if (!term) return this.users.slice();
+    
     return this.users.filter(
       (user) =>
-        user.firstName.toLowerCase().includes(term) ||
-        user.lastName.toLowerCase().includes(term)
+        (user.firstName?.toLowerCase().includes(term) ||
+        user.lastName?.toLowerCase().includes(term))
     );
-  }
-
-  hideDropdown(): void {
-    setTimeout(() => {
-      this.showDropdown = false;
-    }, 200); // Delay to ensure clicks register
   }
 
   loadUsers(): void {
     this.userService.getSuppliers().subscribe(
       (data: any) => {
         this.users = data;
+        console.log('Suppliers loaded:', this.users.length);
       },
       (error: any) => {
         console.error("Error fetching users", error);
@@ -91,138 +162,54 @@ export class TraceabilityProcessComponent implements OnInit {
   }
 
   displaySupplier(user: any): string {
-    return user ? `${user.firstName} ${user.lastName}` : "";
+    if (!user) return '';
+    if (typeof user === 'string') return user;
+    return `${user.firstName || ''} ${user.lastName || ''}`.trim();
   }
-  json: any = { product: "ProductName", suppliers: [] };
-
-  // json: any = {
-  //   product: "Tshirt",
-
-  //   suppliers: [
-  //     {
-  //       name: "Supplier 1",
-  //       type: "Manufacturer",
-  //       id: "1-1",
-  //       components: [
-  //         {
-  //           name: "Dying",
-  //           type: "Supplier",
-  //           process: "Dying",
-  //           id: "1-1-1",
-  //         },
-  //         {
-  //           name: "Fabric",
-  //           type: "Supplier",
-  //           process: "Fabric Supply",
-  //           id: "1-1-2",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       name: "Supplier 2",
-  //       type: "Manufacturer",
-  //       id: "1-2",
-  //       components: [
-  //         {
-  //           name: "Buttons",
-  //           type: "Supplier",
-  //           process: "Button Supply",
-  //           id: "1-2-1",
-  //         },
-  //         {
-  //           name: "Trader Supplier",
-  //           type: "Trader",
-  //           id: "1-2-2",
-  //           components: [
-  //             {
-  //               name: "Supplier 3",
-  //               type: "Manufacturer",
-  //               id: "1-2-2-1",
-  //               components: [
-  //                 {
-  //                   name: "Dying",
-  //                   type: "Supplier",
-  //                   process: "Dying",
-  //                   id: "1-2-2-1-1",
-  //                 },
-  //                 {
-  //                   name: "Fabric",
-  //                   type: "Supplier",
-  //                   process: "Fabric Supply",
-  //                   id: "1-2-2-1-2",
-  //                 },
-  //               ],
-  //             },
-  //             {
-  //               name: "Sub Contractor 1",
-  //               type: "Supplier Manufacturer",
-  //               id: "1-2-2-2",
-  //               components: [
-  //                 {
-  //                   name: "Collars",
-  //                   type: "Supplier",
-  //                   process: "Collar Supply",
-  //                   id: "1-2-2-2-1",
-  //                 },
-  //               ],
-  //             },
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       name: "Supplier 3",
-  //       type: "Manufacturer",
-  //       id: "1-3",
-  //       components: [
-  //         {
-  //           name: "Sub Contractor 2",
-  //           type: "Supplier Manufacturer",
-  //           process: "Zipper",
-  //           id: "1-3-1",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // };
 
   add() {
+    // CHECK: Validate orderItemGuid first
+    if (!this.orderItemGuid || this.orderItemGuid === '00000000-0000-0000-0000-000000000000') {
+      alert('ERROR: No valid order item selected! Please go back and select a product first.');
+      return;
+    }
+    
     const selectedSupplier = this.valuesForm.get("supplier")!.value;
+    const isSubcontractor = this.valuesForm.get("subcontractor")!.value;
 
-    // If supplier is found, proceed to add the supplier to the JSON object
-    if (selectedSupplier) {
-      const supplierId = selectedSupplier.guid; // Assuming each user has an 'guid' field
-
-      // Clone the JSON object (to avoid direct mutation)
-      const updatedJson = { ...this.json };
-
-      // Push the supplier details to the suppliers array
+    if (selectedSupplier && typeof selectedSupplier === 'object') {
+      const supplierId = selectedSupplier.guid;
       let count = this.json.suppliers.length;
-      updatedJson.suppliers.push({
+      
+      const newNode = {
         id: count + 1,
+        guid: this.tracibilityService.generateGuid(),
         name: this.displaySupplier(selectedSupplier),
         supplierId: supplierId,
         type: this.selectedType,
-        subContractor:
-          this.valuesForm.controls["subcontractor"].value == "no"
-            ? false
-            : true,
-      });
-
-      // Update the main JSON object
-      this.json = updatedJson;
-      console.log("json", this.json);
+        subContractor: isSubcontractor,
+        orderItemGuid: this.orderItemGuid,
+        process: '',
+        components: [],
+        files: [],
+        saved: false
+      };
+      
+      this.json.suppliers.push(newNode);
+      console.log("Added new node:", newNode);
+      console.log("Current tree:", this.json);
       this.resetAll();
     } else {
-      alert("Supplier not found!");
-      // Handle case where the supplier was not found, e.g., show an error message
+      alert("Please select a valid supplier from the list!");
     }
   }
-  displayJson() {
-    return JSON.stringify(this.json);
-  }
+  
   resetAll() {
-    this.valuesForm.reset();
+    this.valuesForm.reset({
+      subcontractor: false,
+      supplier: ""
+    });
     this.selectedType = "manufacturer";
   }
+  
 }
