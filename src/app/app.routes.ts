@@ -11,11 +11,6 @@ export const routes: Routes = [
       redirectTo:'login',
       pathMatch:'full'
     },
-    // {
-    //   path: '**',
-    //   redirectTo:'login',
-    //   pathMatch:'full'
-    // },
     {
       path: 'login',
       component: LoginComponent,
@@ -37,4 +32,9 @@ export const routes: Routes = [
     component: ViewQuestionsComponent,
     title: "Form",
   },
+  // {
+  //   path: '**',
+  //   redirectTo:'login',
+  //   pathMatch:'full'
+  // },
 ];

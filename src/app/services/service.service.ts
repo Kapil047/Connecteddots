@@ -1,8 +1,8 @@
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { Injectable } from "@angular/core";
-import { environment } from "../../environments/environment.development";
+import { Injectable } from "@angular/core"; 
 import moment from "moment";
 import { ApiService } from "./api-service.service";
+import { environment } from "../../environments/environment";
 
 @Injectable({
   providedIn: "root",
@@ -39,7 +39,7 @@ export class ServiceService {
   private async determineAPIUrl(): Promise<string> {
     // Example configuration mapping based on hostname
     let apiUrl: string;
-    apiUrl = environment.coreAppURL; // Fallback to default
+    apiUrl = environment.coreAppURL;  
     return apiUrl;
   }
 

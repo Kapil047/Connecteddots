@@ -1,205 +1,406 @@
-.node circle {
-  fill: #ffcc00;
-  stroke: #999;
-  stroke-width: 3px;
+/* ========================================
+   TREE CONTAINER
+   ======================================== */
+.tree {
+  padding: 20px;
+  overflow-x: auto;
 }
-
-.node text {
-  font: 12px sans-serif;
-  fill: #333;
-}
-
-.link {
-  fill: none;
-  stroke: #ccc;
-  stroke-width: 2px;
-}
-
-/*TREE*/
-/* * {
-  margin: 0;
-  padding: 0;
-} */
 
 .tree ul {
-  padding-top: 20px;
-  position: relative;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
-  -moz-transition: all 0.5s;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
+/* ========================================
+   ROOT LEVEL — horizontal spread
+   ======================================== */
+.tree > ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.tree > ul > li {
+  flex: 0 0 auto;
+  animation: fadeIn 0.35s ease-out both;
+}
+
+/* ========================================
+   CONNECTOR LINES
+   ======================================== */
 .tree li {
-  float: left;
-  text-align: center;
   list-style-type: none;
   position: relative;
-  padding: 20px 5px 0 5px;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
-  -moz-transition: all 0.5s;
+  text-align: left;
+  margin: 0;
+  padding: 0;
 }
 
-/*We will use ::before and ::after to draw the connectors*/
+/* Child list — vertical stack with left border line */
+.child-list {
+  list-style: none;
+  padding-left: 20px !important;
+  margin: 8px 0 8px 16px !important;
+  border-left: 2px solid #cbd5e1;
+  position: relative;
+}
 
-.tree li::before,
-.tree li::after {
+/* Horizontal tick from border to each child card */
+.child-list > li {
+  position: relative;
+  padding: 6px 0 0 0 !important;
+  margin: 0 !important;
+}
+
+.child-list > li::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 50%;
-  border-top: 1px solid #ccc;
-  width: 50%;
-  height: 20px;
+  left: -20px;
+  top: 22px;
+  width: 16px;
+  height: 2px;
+  background: #cbd5e1;
+  transform-origin: left;
+  animation: drawHLine 0.25s 0.15s ease forwards;
+  transform: scaleX(0);
 }
 
-.tree li::after {
-  right: auto;
-  left: 50%;
-  border-left: 1px solid #ccc;
+/* Vertical drop line from parent card to child-list */
+.element > div > .child-list,
+.element > .child-list {
+  margin-top: 0 !important;
 }
 
-/*We need to remove left-right connectors from elements without
-any siblings*/
-.tree li:only-child::after,
-.tree li:only-child::before {
-  display: none;
-}
-
-/*Remove space from the top of single children*/
-.tree li:only-child {
-  padding-top: 0;
-}
-
-/*Remove left connector from first child and
-right connector from last child*/
-.tree li:first-child::before,
-.tree li:last-child::after {
-  border: 0 none;
-}
-/*Adding back the vertical connector to the last nodes*/
-.tree li:last-child::before {
-  border-right: 1px solid #ccc;
-  border-radius: 0 5px 0 0;
-  -webkit-border-radius: 0 5px 0 0;
-  -moz-border-radius: 0 5px 0 0;
-}
-
-.tree li:first-child::after {
-  border-radius: 5px 0 0 0;
-  -webkit-border-radius: 5px 0 0 0;
-  -moz-border-radius: 5px 0 0 0;
-}
-
-/*Time to add downward connectors from parents*/
-.tree ul ul::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  border-left: 1px solid #ccc;
-  width: 0;
-  height: 20px;
-}
-
-.tree li a .title {
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 5px;
-  padding-bottom: 10px;
-  padding-top: 5px;
-  font-weight: 700;
-}
-
+/* ========================================
+   NODE CARD
+   ======================================== */
 .tree li .element {
-  border: 1px solid #ccc;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  min-width: 260px;
+  max-width: 320px;
+  display: block;
+}
+
+.tree li .element:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: #a5b4fc;
+}
+
+/* Level depth tinting so hierarchy is visually clear */
+.tree > ul > li > .element {
+  border-left: 4px solid #6366f1; /* Root — indigo */
+  background: #fafbff;
+}
+
+.child-list > li > .element {
+  border-left: 4px solid #8b5cf6; /* Level 1 — violet */
+  background: #fdfcff;
+}
+
+.child-list .child-list > li > .element {
+  border-left: 4px solid #a78bfa; /* Level 2 — lighter violet */
+  background: #ffffff;
+}
+
+.child-list .child-list .child-list > li > .element {
+  border-left: 4px solid #c4b5fd; /* Level 3 — softest */
+  background: #ffffff;
+}
+
+/* ========================================
+   LEVEL BADGE — shows hierarchy label
+   ======================================== */
+.level-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-bottom: 4px;
+}
+
+.tree > ul > li > .element .level-badge {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.child-list > li > .element .level-badge {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.child-list .child-list > li > .element .level-badge {
+  background: #faf5ff;
+  color: #7c3aed;
+}
+
+/* ========================================
+   NODE HEADER (Clickable Collapse)
+   ======================================== */
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 14px 10px;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 12px 12px 0 0;
+  transition: background 0.15s ease;
+  background: transparent;
+}
+
+.node-header:hover {
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.node-header .font-bold {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  display: block;
+  line-height: 1.3;
+}
+
+.node-header .font-medium {
+  font-size: 10px;
+  font-weight: 600;
+  color: #7c3aed;
+  margin-top: 3px;
+  display: block;
+}
+
+/* Chevron */
+.chevron {
+  font-size: 16px;
+  color: #94a3b8;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+  color: #6366f1;
+}
+
+/* ========================================
+   NODE BODY (Collapsible)
+   ======================================== */
+.node-body {
+  padding: 0 14px 12px;
+  overflow: hidden;
+  max-height: 1000px;
+  opacity: 1;
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
+    padding 0.3s ease;
+}
+
+.node-body.collapsed {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Divider between header and body */
+.node-header + .node-body:not(.collapsed) {
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Process text chip */
+.text-small {
+  font-size: 11px;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  display: block;
+  font-family: monospace;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.mb-2 { margin-bottom: 8px; }
+.mt-4 { margin-top: 10px; }
+.w-full { width: 100%; }
+.text-left { text-align: left; }
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+.grid        { display: grid; }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gap-1       { gap: 5px; }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+
+/* Shimmer on hover */
+.action-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+.action-btn:hover::after { opacity: 1; }
+.action-btn:active       { transform: scale(0.95); box-shadow: none; }
+
+.action-btn.add {
+  background: #e0e7ff; color: #3730a3; border-color: #c7d2fe;
+  &:hover { background: #c7d2fe; }
+}
+
+.action-btn.upload {
+  background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff;
+  &:hover { background: #e9d5ff; }
+}
+
+.action-btn.save {
+  background: #dcfce7; color: #14532d; border-color: #bbf7d0;
+  &:hover { background: #bbf7d0; }
+}
+
+.action-btn.delete {
+  background: #fee2e2; color: #7f1d1d; border-color: #fecaca;
+  &:hover { background: #fecaca; }
+}
+
+/* ========================================
+   FILES SECTION
+   ======================================== */
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.file-row a,
+.file-row .w-32 {
+  color: #2563eb;
   text-decoration: none;
-  color: #666;
-  font-family: arial, verdana, tahoma;
-  font-size: 12px;
-  display: inline-block;
-  border-radius: 5px;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
-  -moz-transition: all 0.5s;
-  /* max-width: 500px; */
-  /* min-width: 200px; */
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
 }
 
-.sel {
-  border: 1px solid #ccc;
-  padding: 10px 15px !important;
-  text-decoration: none;
-  color: #666;
-  background-color: #c8e4f8;
-  font-family: arial, verdana, tahoma;
-  font-size: 12px !important;
-  font-weight: 700;
-  display: inline-block;
-  border-radius: 5px;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
-  -moz-transition: all 0.5s;
-}
+.file-row a:hover { text-decoration: underline; }
 
-.parent {
-  font-weight: 700 !important;
-}
-
-.sel .parent {
-  font-size: 16px !important;
-}
-
-.sel .title {
-  font-size: 16px !important;
-  color: #000;
-}
-
-/*Time for some hover effects*/
-/*We will apply the hover effect the the lineage of the element also*/
-.tree li .element:hover,
-.tree li .element:hover + ul li .element {
-  background: #c8e4f8;
-  color: #000;
-  border: 1px solid #94a0b4;
-}
-/*Connector styles on hover*/
-.tree li .element a:hover + ul li::after,
-.tree li .element a:hover + ul li::before,
-.tree li .element a:hover + ul::before,
-.tree li .element a:hover + ul ul::before {
-  border-color: #94a0b4;
-}
-
-.element a {
-  color: #808080;
+.file-remove {
+  background: none;
+  border: none;
+  color: #ef4444;
   cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  transition: background 0.15s;
+  flex-shrink: 0;
 }
+.file-remove:hover { background: #fee2e2; }
 
-.element .button {
-  /*border-top: 1px solid #ccc;*/
-  padding-top: 10px;
-  /*margin-top: 10px;*/
-}
+.w-32   { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.element .button a {
-  display: inline-block;
-  text-align: center;
-  width: 24%;
-  cursor: pointer;
-}
-
-.element .button a:hover {
-  color: #ff6a00;
+/* ========================================
+   SAVE ALL BUTTON
+   ======================================== */
+.save-all-btn {
+  background: #4f46e5;
+  border: none;
+  color: white;
   font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 
-.element .button a:first-child {
-  display: inline-block;
-  width: 24%;
-  /*border-right: 1px solid #ccc;*/
+.save-all-btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.save-all-btn:active   { transform: scale(0.97); }
+.save-all-btn:disabled { opacity: 0.55; transform: none; cursor: not-allowed; }
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawHLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.node-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.35s ease-out forwards;
+}
+ 
+@media (max-width: 768px) {
+  .tree { padding: 12px; }
+  .tree li .element { min-width: 220px; max-width: 280px; }
+  .action-btn { font-size: 9px; padding: 5px 6px; }
+  .grid-cols-3 { gap: 4px; }
+}
+
+@media (max-width: 640px) {
+  .tree > ul { flex-direction: column; }
+  .tree li .element { min-width: 200px; max-width: 100%; }
+  .node-header .font-bold { font-size: 12px; }
 }

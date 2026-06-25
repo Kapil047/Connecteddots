@@ -226,14 +226,14 @@ export class CountriesComponent {
   view(section: string, id: any) {
     console.log(this.states,"states",this.states.filter(
       (state: any) => {
-        console.log(id.toString(),state.id.toString())
+        // console.log(id.toString(),state.id.toString())
         return state.id.toString() === id.toString()
       }
     ))
     this.cities = this.states.filter(
       (state: any) => state.id.toString() === id.toString()
     )[0].cities;
-    console.log(this.cities,'cities')
+    // console.log(this.cities,'cities')
     if (section === "cities") {
       const dialog = this.dialog.open(ViewcitiesComponent, {
         hasBackdrop: true,

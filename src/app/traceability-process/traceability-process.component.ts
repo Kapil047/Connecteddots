@@ -8,6 +8,7 @@ import { AddProcessComponent } from "../add-process/add-process.component";
 import { OrderService } from "../services/order.service";
 import { ProductsService } from "../services/products.service";
 import { TracibilityService } from "../services/tracibility.service";
+import Swal from "sweetalert2";
 
 @Component({
   selector: "app-traceability-process",
@@ -44,30 +45,22 @@ export class TraceabilityProcessComponent implements OnInit {
 
   async ngOnInit() {
     this.loading = true;
-    console.log('Received orderItemGuid:', this.orderItemGuid);
     
-    // Load order details
     let orderDetails: any = await firstValueFrom(
       this.orderService.details(this.orderId)
     );
-    console.log('Order details loaded:', orderDetails);
     
-    // Find the specific order item using GUID
     if (this.orderItemGuid && this.orderItemGuid !== '00000000-0000-0000-0000-000000000000') {
       this.orderDetails = orderDetails?.orderItems?.find(
         (item: any) => item.orderItemGuid === this.orderItemGuid
       );
-      console.log('Found order item:', this.orderDetails);
     } else {
-      // If no GUID, take first order item
       this.orderDetails = orderDetails?.orderItems?.[0];
       if (this.orderDetails) {
         this.orderItemGuid = this.orderDetails.orderItemGuid;
-        console.log('Using first order item GUID:', this.orderItemGuid);
       }
     }
     
-    // Load existing traceability tree from backend
     await this.loadExistingTree();
     
     this.loadUsers();
@@ -82,27 +75,19 @@ export class TraceabilityProcessComponent implements OnInit {
     this.loading = false;
   }
 
-  // ✅ Load existing tree from backend
   async loadExistingTree() {
     if (!this.orderItemGuid || this.orderItemGuid === '00000000-0000-0000-0000-000000000000') {
-      console.log('No valid orderItemGuid, skipping tree load');
       return;
     }
     
     try {
-      console.log('Loading tree for orderItemGuid:', this.orderItemGuid);
       const response: any = await firstValueFrom(
         this.tracibilityService.getTree(this.orderItemGuid)
       );
       
-      console.log('Tree response from backend:', response);
-      
       if (response?.success && response.tree && response.tree.length > 0) {
-        // Convert backend tree format to frontend format
         this.json.suppliers = this.convertBackendTreeToFrontend(response.tree);
-        console.log('Loaded tree data:', this.json.suppliers);
       } else {
-        console.log('No existing tree found, starting fresh');
         this.json.suppliers = [];
       }
     } catch (error) {
@@ -111,7 +96,6 @@ export class TraceabilityProcessComponent implements OnInit {
     }
   }
 
-  // ✅ Convert backend tree structure to frontend format
   convertBackendTreeToFrontend(backendNodes: any[], startId: number = 1): any[] {
     if (!backendNodes || backendNodes.length === 0) return [];
     
@@ -153,7 +137,6 @@ export class TraceabilityProcessComponent implements OnInit {
     this.userService.getSuppliers().subscribe(
       (data: any) => {
         this.users = data;
-        console.log('Suppliers loaded:', this.users.length);
       },
       (error: any) => {
         console.error("Error fetching users", error);
@@ -168,9 +151,8 @@ export class TraceabilityProcessComponent implements OnInit {
   }
 
   add() {
-    // CHECK: Validate orderItemGuid first
     if (!this.orderItemGuid || this.orderItemGuid === '00000000-0000-0000-0000-000000000000') {
-      alert('ERROR: No valid order item selected! Please go back and select a product first.');
+      Swal.fire('Error', 'No valid order item selected!', 'error');
       return;
     }
     
@@ -196,11 +178,16 @@ export class TraceabilityProcessComponent implements OnInit {
       };
       
       this.json.suppliers.push(newNode);
-      console.log("Added new node:", newNode);
-      console.log("Current tree:", this.json);
+      Swal.fire({
+        icon: 'success',
+        title: 'Added!',
+        text: `${newNode.name} added to supply chain`,
+        timer: 1500,
+        showConfirmButton: false
+      });
       this.resetAll();
     } else {
-      alert("Please select a valid supplier from the list!");
+      Swal.fire('Error', 'Please select a valid supplier!', 'error');
     }
   }
   
@@ -211,5 +198,4 @@ export class TraceabilityProcessComponent implements OnInit {
     });
     this.selectedType = "manufacturer";
   }
-  
 }

@@ -1,139 +1,169 @@
 <div class="tree w-max">
-  <!-- Save All Button at Top -->
+  <!-- Save All Button -->
   <div class="fixed bottom-4 right-4 z-50">
     <button 
       (click)="saveAllNodes()"
       [disabled]="isSaving"
-      class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg disabled:opacity-50"
+      class="save-all-btn"
     >
       {{ isSaving ? 'Saving...' : 'Save All Nodes' }}
     </button>
   </div>
 
   <ul>
-    <li *ngFor="let item of data">
+    <li *ngFor="let item of data; let i = index" [style.animation-delay]="i * 60 + 'ms'" class="node-fade-in">
       <div class="element">
         <div>
           <a title="{{ item.name }}">
             <div class="title">
-              <span class="font-bold text-base">{{ item.name }}</span>
-              <div class="font-medium text-indigo-300">{{ item.type }}</div>
-              <a title="{{ item.process }}">
-                <div class="mb-2">
-                  <span class="text-small">{{ item.process }}</span>
+              <div class="node-header" (click)="item._open = !item._open">
+                <div>
+                  <span class="font-bold text-base">{{ item.name }}</span>
+                  <div class="font-medium text-indigo-300">{{ item.type }}</div>
                 </div>
-                <div class="grid grid-cols-3 gap-1">
-                  <a (click)="addProcess(item)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ item.subContractor? 'Supplier':'Process'}}</a>
-                
-                  <a (click)="upload(item)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
-                  
-                  <a (click)="saveNode(item)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
-                <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
- </div>
-                <div *ngIf="item.files?.length>0">
-                  <div class="mt-4 w-full text-left">
-                    <div *ngFor="let file of item.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
-                      <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
-                      <button class="text-red-500" (click)="removeFile(item,file)">Remove</button>
+                <span class="chevron" [class.open]="item._open">⌄</span>
+              </div>
+
+              <div class="node-body" [class.collapsed]="!item._open">
+                <a title="{{ item.process }}">
+                  <div class="mb-2">
+                    <span class="text-small">{{ item.process }}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1">
+                    <a (click)="addProcess(item)" title="Add Process" class="action-btn add">Add {{ item.subContractor? 'Supplier':'Process'}}</a>
+                    <a (click)="upload(item)" title="Upload" class="action-btn upload">Upload</a>
+                    <a (click)="saveNode(item)" title="Save Node" class="action-btn save">Save</a>
+                    <a (click)="deleteNode(item)" title="Delete Node" class="action-btn delete">Delete</a>
+                  </div>
+                  <div *ngIf="item.files?.length > 0">
+                    <div class="mt-4 w-full text-left">
+                      <div *ngFor="let file of item.files" class="file-row">
+                        <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
+                        <button class="file-remove" (click)="removeFile(item, file)">Remove</button>
+                      </div>
                     </div>
-                  </div> 
-                </div>
-              </a>
+                  </div>
+                </a>
+              </div>
             </div>
           </a>
         </div>
 
         <!-- First level of components -->
         <div>
-          <ul *ngIf="item.components?.length">
-            <li *ngFor="let component1 of item.components">
+          <ul *ngIf="item.components?.length" class="child-list">
+            <li *ngFor="let component1 of item.components; let j = index" [style.animation-delay]="j * 60 + 'ms'" class="node-fade-in">
               <div class="element">
                 <div class="title">
-                  <span class="font-bold text-base">{{ component1.name }}</span>
-                  <div class="font-medium text-indigo-300">{{ component1.type }}</div> 
-                  <a title="{{ component1.process }}">
-                    <div class="mb-2">
-                      <span class="text-small">{{ component1.process }}</span>
+                  <div class="node-header" (click)="component1._open = !component1._open">
+                    <div>
+                      <span class="font-bold text-base">{{ component1.name }}</span>
+                      <div class="font-medium text-indigo-300">{{ component1.type }}</div>
                     </div>
-                    <div class="grid grid-cols-3 gap-1">
-                      <a (click)="addProcess(component1)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component1.subContractor? 'Supplier':'Process'}}</a>
-                      <a (click)="upload(component1)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
-                      <a (click)="saveNode(component1)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
-                    <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
- </div>
-                    <div *ngIf="component1.files?.length>0">
-                      <div class="mt-4 w-full text-left">
-                        <div *ngFor="let file of component1.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
-                          <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
-                          <button class="text-red-500" (click)="removeFile(component1,file)">Remove</button>
+                    <span class="chevron" [class.open]="component1._open">⌄</span>
+                  </div>
+
+                  <div class="node-body" [class.collapsed]="!component1._open">
+                    <a title="{{ component1.process }}">
+                      <div class="mb-2">
+                        <span class="text-small">{{ component1.process }}</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1">
+                        <a (click)="addProcess(component1)" title="Add Process" class="action-btn add">Add {{ component1.subContractor? 'Supplier':'Process'}}</a>
+                        <a (click)="upload(component1)" title="Upload" class="action-btn upload">Upload</a>
+                        <a (click)="saveNode(component1)" title="Save Node" class="action-btn save">Save</a>
+                        <a (click)="deleteNode(component1)" title="Delete Node" class="action-btn delete">Delete</a>
+                      </div>
+                      <div *ngIf="component1.files?.length > 0">
+                        <div class="mt-4 w-full text-left">
+                          <div *ngFor="let file of component1.files" class="file-row">
+                            <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
+                            <button class="file-remove" (click)="removeFile(component1, file)">Remove</button>
+                          </div>
                         </div>
-                      </div> 
-                    </div>
-                  </a>
+                      </div>
+                    </a>
+                  </div>
                 </div>
 
                 <!-- Second level of components -->
                 <div>
-                  <ul *ngIf="component1.components?.length">
-                    <li *ngFor="let component2 of component1.components">
+                  <ul *ngIf="component1.components?.length" class="child-list">
+                    <li *ngFor="let component2 of component1.components; let k = index" [style.animation-delay]="k * 60 + 'ms'" class="node-fade-in">
                       <div class="element">
                         <a title="{{ component2.process }}">
                           <div class="">
-                            <span class="font-bold text-base">{{ component2.name }}</span>
-                            <div class="font-medium text-indigo-300">{{ component2.type }}</div>
-                            <a title="{{ component2.process }}">
-                              <div class="mb-2">
-                                <span class="text-small">{{ component2.process }}</span>
+                            <div class="node-header" (click)="component2._open = !component2._open">
+                              <div>
+                                <span class="font-bold text-base">{{ component2.name }}</span>
+                                <div class="font-medium text-indigo-300">{{ component2.type }}</div>
                               </div>
-                              <div class="grid grid-cols-3 gap-1">
-                                <a (click)="addProcess(component2)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component2.subContractor? 'Supplier':'Process'}}</a>
-                                <a (click)="upload(component2)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
-                                <a (click)="saveNode(component2)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
- <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
+                              <span class="chevron" [class.open]="component2._open">⌄</span>
+                            </div>
 
-                              </div>
-                              <div *ngIf="component2.files?.length>0">
-                                <div class="mt-4 w-full text-left">
-                                  <div *ngFor="let file of component2.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
-                                    <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
-                                    <button class="text-red-500" (click)="removeFile(component2,file)">Remove</button>
+                            <div class="node-body" [class.collapsed]="!component2._open">
+                              <a title="{{ component2.process }}">
+                                <div class="mb-2">
+                                  <span class="text-small">{{ component2.process }}</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1">
+                                  <a (click)="addProcess(component2)" title="Add Process" class="action-btn add">Add {{ component2.subContractor? 'Supplier':'Process'}}</a>
+                                  <a (click)="upload(component2)" title="Upload" class="action-btn upload">Upload</a>
+                                  <a (click)="saveNode(component2)" title="Save Node" class="action-btn save">Save</a>
+                                  <a (click)="deleteNode(component2)" title="Delete Node" class="action-btn delete">Delete</a>
+                                </div>
+                                <div *ngIf="component2.files?.length > 0">
+                                  <div class="mt-4 w-full text-left">
+                                    <div *ngFor="let file of component2.files" class="file-row">
+                                      <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
+                                      <button class="file-remove" (click)="removeFile(component2, file)">Remove</button>
+                                    </div>
                                   </div>
-                                </div> 
-                              </div>
-                            </a>
-                            <!-- Third level of components -->
-                            <div>
-                              <ul *ngIf="component2.components?.length">
-                                <li *ngFor="let component3 of component2.components">
-                                  <div class="element">
-                                    <a title="{{ component3.process }}">
-                                      <div class="">
-                                        <span class="font-bold text-base">{{ component3.name }}</span>
-                                        <div class="font-medium text-indigo-300">{{ component3.type }}</div>
-                                        <a title="{{ component3.process }}">
-                                          <div class="mb-2">
-                                            <span class="text-small">{{ component3.process }}</span>
+                                </div>
+                              </a>
+
+                              <!-- Third level of components -->
+                              <div>
+                                <ul *ngIf="component2.components?.length" class="child-list">
+                                  <li *ngFor="let component3 of component2.components; let l = index" [style.animation-delay]="l * 60 + 'ms'" class="node-fade-in">
+                                    <div class="element">
+                                      <a title="{{ component3.process }}">
+                                        <div class="">
+                                          <div class="node-header" (click)="component3._open = !component3._open">
+                                            <div>
+                                              <span class="font-bold text-base">{{ component3.name }}</span>
+                                              <div class="font-medium text-indigo-300">{{ component3.type }}</div>
+                                            </div>
+                                            <span class="chevron" [class.open]="component3._open">⌄</span>
                                           </div>
-                                          <div class="grid grid-cols-3 gap-1">
-                                            <a (click)="addProcess(component3)" title="Add Process" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Add {{ component3.subContractor? 'Supplier':'Process'}}</a>
-                                            <a (click)="upload(component3)" title="Upload" class="bg-gray-200 py-2 px-3 rounded-md border border-gray-300 shadow-md text-xs font-thin hover:bg-gray-300 hover:text-white transition-colors duration-200 ease-in-out">Upload</a>
-                                            <a (click)="saveNode(component3)" title="Save Node" class="bg-green-200 py-2 px-3 rounded-md border border-green-300 shadow-md text-xs font-thin hover:bg-green-300 hover:text-white transition-colors duration-200 ease-in-out">Save</a>
-                                         <a (click)="deleteNode(item)" title="Delete Node" class="bg-red-200 py-2 px-3 rounded-md border border-red-300 shadow-md text-xs font-thin hover:bg-red-300 hover:text-white transition-colors duration-200 ease-in-out">Delete</a>
-  </div>
-                                          <div *ngIf="component3.files?.length>0">
-                                            <div class="mt-4 w-full text-left">
-                                              <div *ngFor="let file of component3.files" class="flex justify-between items-center py-2 px-4 bg-white rounded-lg shadow mb-2">
-                                                <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
-                                                <button class="text-red-500" (click)="removeFile(component3,file)">Remove</button>
+
+                                          <div class="node-body" [class.collapsed]="!component3._open">
+                                            <a title="{{ component3.process }}">
+                                              <div class="mb-2">
+                                                <span class="text-small">{{ component3.process }}</span>
                                               </div>
-                                            </div> 
+                                              <div class="grid grid-cols-3 gap-1">
+                                                <a (click)="addProcess(component3)" title="Add Process" class="action-btn add">Add {{ component3.subContractor? 'Supplier':'Process'}}</a>
+                                                <a (click)="upload(component3)" title="Upload" class="action-btn upload">Upload</a>
+                                                <a (click)="saveNode(component3)" title="Save Node" class="action-btn save">Save</a>
+                                                <a (click)="deleteNode(component3)" title="Delete Node" class="action-btn delete">Delete</a>
+                                              </div>
+                                              <div *ngIf="component3.files?.length > 0">
+                                                <div class="mt-4 w-full text-left">
+                                                  <div *ngFor="let file of component3.files" class="file-row">
+                                                    <a [href]="file.url" target="_blank" class="w-32 truncate">{{ file.fileName }}</a>
+                                                    <button class="file-remove" (click)="removeFile(component3, file)">Remove</button>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </a>
                                           </div>
-                                        </a>
-                                      </div>
-                                    </a>
-                                  </div>
-                                </li>
-                              </ul>
+                                        </div>
+                                      </a>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
                             </div>
                           </div>
                         </a>

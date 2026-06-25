@@ -145,7 +145,7 @@ export class AddProcessComponent {
   ) {
     this.processData = data.json;
     this.GetCategories();
-    console.log("data", this.data);
+    // console.log("data", this.data);
   }
 
   async ngOnInit() {
@@ -180,7 +180,7 @@ export class AddProcessComponent {
       this.valuesForm.get('facilityLocation')?.updateValueAndValidity();
     });
 
-    console.log({ processes: this.processes });
+    // console.log({ processes: this.processes });
   }
 
   private _filterSuppliers(value: string): any[] {
@@ -225,7 +225,7 @@ export class AddProcessComponent {
     this.productServices.getProductCategories().subscribe((res: any) => {
       this.loading = false;
       this.categories = res;
-      console.log({ categories: this.categories });
+      // console.log({ categories: this.categories });
     });
   }
 }

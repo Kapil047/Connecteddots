@@ -5,6 +5,7 @@ import { AddProcessComponent } from "../../add-process/add-process.component";
 import { TracibilityService } from "../../services/tracibility.service";
 import { firstValueFrom } from "rxjs";
 import { FileUploaderComponent } from "../file-uploader/file-uploader.component";
+import Swal from "sweetalert2";
 
 @Component({
   selector: "app-tree-node",
@@ -12,12 +13,13 @@ import { FileUploaderComponent } from "../file-uploader/file-uploader.component"
   styleUrl: "./treenode.component.css",
 })
 export class TreenodeComponent {
-  @Input() data: any; // Input for hierarchical data
-  @Input() orderItemGuid: string = ''; // Add this input for orderItemGuid
+  @Input() data: any;
+  @Input() orderItemGuid: string = '';
 
   processes: any = [];
   json: any;
   isSaving: boolean = false;
+i: number|undefined;
   
   constructor(
     private dialog: MatDialog, 
@@ -26,15 +28,15 @@ export class TreenodeComponent {
 
   async ngOnInit() {
     this.json = this.data;
-    console.log({ nodeData: this.data });
   }
 
-  // Save a single node
   async saveNode(node: any) {
     if (!this.orderItemGuid) {
-      alert('Order Item GUID is missing! Cannot save node.');
+      Swal.fire('Error', 'Order Item GUID is missing!', 'error');
       return;
     }
+
+    this.isSaving = true;
 
     try {
       const nodeData = {
@@ -49,59 +51,65 @@ export class TreenodeComponent {
         displayOrder: node.displayOrder || 0
       };
       
-      console.log('Saving node:', nodeData);
-      
       const response = await firstValueFrom(
         this.tracibilityService.saveTraceabilityNode(nodeData)
       );
       
-      console.log('Node saved response:', response);
-      
-      // Update node with response data
       node.guid = response.guid;
       node.id = response.id;
       node.saved = true;
       
-      alert(`Node "${node.name}" saved successfully!`);
+      Swal.fire({
+        icon: 'success',
+        title: 'Saved!',
+        text: `"${node.name}" saved successfully`,
+        timer: 1500,
+        showConfirmButton: false
+      });
     } catch (error) {
-      console.error('Error saving node:', error);
-      alert('Error saving node. Check console for details.');
+      Swal.fire('Error', 'Failed to save node', 'error');
+    } finally {
+      this.isSaving = false;
     }
   }
 
-  // Save entire tree recursively
   async saveAllNodes() {
     if (!this.data || this.data.length === 0) {
-      alert('No nodes to save');
+      Swal.fire('Warning', 'No nodes to save', 'warning');
       return;
     }
 
     if (!this.orderItemGuid) {
-      alert('Order Item GUID is missing! Cannot save nodes.');
+      Swal.fire('Error', 'Order Item GUID is missing!', 'error');
       return;
     }
 
     this.isSaving = true;
     let savedCount = 0;
-    let totalNodes = this.countTotalNodes(this.data);
 
     try {
       for (const node of this.data) {
         await this.saveNodeRecursive(node);
         savedCount++;
       }
-      alert(`Successfully saved ${savedCount} nodes!`);
+      Swal.fire({
+        icon: 'success',
+        title: 'Success!',
+        text: `Saved ${savedCount} ${savedCount === 1 ? 'node' : 'nodes'} successfully`,
+        timer: 2000,
+        showConfirmButton: false
+      });
     } catch (error) {
-      console.error('Error saving tree:', error);
-      alert('Error saving some nodes. Check console for details.');
+      Swal.fire('Error', 'Failed to save some nodes', 'error');
     } finally {
       this.isSaving = false;
     }
   }
 
-  // Recursive save helper
   private async saveNodeRecursive(node: any) {
-    await this.saveNode(node);
+    if (!node.saved) {
+      await this.saveNode(node);
+    }
     
     if (node.components && node.components.length > 0) {
       for (const child of node.components) {
@@ -111,18 +119,6 @@ export class TreenodeComponent {
     }
   }
 
-  // Count total nodes in tree
-  private countTotalNodes(nodes: any[]): number {
-    let count = nodes.length;
-    for (const node of nodes) {
-      if (node.components && node.components.length > 0) {
-        count += this.countTotalNodes(node.components);
-      }
-    }
-    return count;
-  }
-
-  // Add process/subcontractor
   addProcess(data: any) {
     const dialog = this.dialog.open(AddProcessComponent, {
       data: { json: data, fullJson: this.data },
@@ -148,11 +144,17 @@ export class TreenodeComponent {
           files: [],
           saved: false
         });
+        Swal.fire({
+          icon: 'success',
+          title: 'Added!',
+          text: `${response.name} added as ${response.type}`,
+          timer: 1500,
+          showConfirmButton: false
+        });
       }
     });
   }
 
-  // Upload files
   upload(data: any) {
     const dialog = this.dialog.open(FileUploaderComponent, {
       data: { json: data, fullJson: this.data },
@@ -166,83 +168,99 @@ export class TreenodeComponent {
           data.files = [];
         }
         data.files.push(...response);
+        Swal.fire({
+          icon: 'success',
+          title: 'Uploaded!',
+          text: `${response.length} file(s) uploaded`,
+          timer: 1500,
+          showConfirmButton: false
+        });
       }
     });
   }
 
-  // Remove file
-  removeFile(data: any, file: File) {
-    data.files = data.files.filter((f: any) => f !== file);
+  removeFile(data: any, file: any) {
+    Swal.fire({
+      title: 'Remove file?',
+      text: `Remove "${file.fileName}"?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, remove'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        data.files = data.files.filter((f: any) => f !== file);
+        Swal.fire('Removed!', 'File removed', 'success');
+      }
+    });
   }
-  // Delete a single node
-async deleteNode(node: any, parent: any = null, index: number = -1) {
-  const confirmed = confirm(`Are you sure you want to delete "${node.name}"?`);
-  
-  if (!confirmed) return;
-  
-  try {
-    // Agar node already database mein save hai (guid hai)
-    if (node.guid) {
-      // Backend se delete karo
-      await firstValueFrom(this.tracibilityService.deleteTraceabilityNode(node.guid));
-      console.log('Node deleted from backend:', node.guid);
-    }
+
+  async deleteNode(node: any, parent: any = null, index: number = -1) {
+    const result = await Swal.fire({
+      title: 'Delete Node?',
+      text: `Delete "${node.name}"?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete'
+    });
     
-    // Frontend tree se remove karo
-    if (parent && index !== -1) {
-      // Parent ke components se remove
-      parent.components.splice(index, 1);
-    } else {
-      // Root level se remove (data array mein)
-      const rootIndex = this.data.findIndex((n: any) => n.guid === node.guid);
-      if (rootIndex !== -1) {
-        this.data.splice(rootIndex, 1);
+    if (!result.isConfirmed) return;
+    
+    try {
+      if (node.guid) {
+        await firstValueFrom(this.tracibilityService.deleteTraceabilityNode(node.guid));
+      }
+      
+      if (parent && index !== -1) {
+        parent.components.splice(index, 1);
+      } else {
+        const rootIndex = this.data.findIndex((n: any) => n.guid === node.guid);
+        if (rootIndex !== -1) {
+          this.data.splice(rootIndex, 1);
+        }
+      }
+      
+      Swal.fire('Deleted!', `"${node.name}" deleted`, 'success');
+    } catch (error) {
+      Swal.fire('Error', 'Failed to delete', 'error');
+    }
+  }
+
+  async deleteAllNodes() {
+    const result = await Swal.fire({
+      title: 'Delete All?',
+      text: 'This cannot be undone!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete all'
+    });
+    
+    if (!result.isConfirmed) return;
+    
+    try {
+      for (const node of this.data) {
+        await this.deleteNodeRecursive(node);
+      }
+      this.data.length = 0;
+      Swal.fire('Deleted!', 'All nodes deleted', 'success');
+    } catch (error) {
+      Swal.fire('Error', 'Failed to delete', 'error');
+    }
+  }
+
+  private async deleteNodeRecursive(node: any) {
+    if (node.components && node.components.length > 0) {
+      for (const child of node.components) {
+        await this.deleteNodeRecursive(child);
       }
     }
-    
-    alert(`Node "${node.name}" deleted successfully!`);
-    
-  } catch (error) {
-    console.error('Error deleting node:', error);
-    alert('Error deleting node. Check console for details.');
-  }
-}
-
-// Delete entire tree
-async deleteAllNodes() {
-  const confirmed = confirm('Are you sure you want to delete ALL nodes? This cannot be undone!');
-  
-  if (!confirmed) return;
-  
-  try {
-    // Sabhi nodes ko backend se delete karo
-    for (const node of this.data) {
-      await this.deleteNodeRecursive(node);
-    }
-    
-    // Frontend tree clear karo
-    this.data.length = 0;
-    
-    alert('All nodes deleted successfully!');
-    
-  } catch (error) {
-    console.error('Error deleting all nodes:', error);
-    alert('Error deleting nodes. Check console for details.');
-  }
-}
-
-// Recursive delete helper
-private async deleteNodeRecursive(node: any) {
-  // Pehle children delete karo
-  if (node.components && node.components.length > 0) {
-    for (const child of node.components) {
-      await this.deleteNodeRecursive(child);
+    if (node.guid) {
+      await firstValueFrom(this.tracibilityService.deleteTraceabilityNode(node.guid));
     }
   }
-  
-  // Phir current node delete karo
-  if (node.guid) {
-    await firstValueFrom(this.tracibilityService.deleteTraceabilityNode(node.guid));
-  }
-}
 }
